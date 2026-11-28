@@ -17,6 +17,75 @@ const rid4=()=>Math.random().toString(36).slice(2,6);
 /* ================= i18n ================= */
 const LANGS=[['en','EN'],['hi','हिं'],['mr','मरा']];
 const T={
+ /* landing & role selection */
+ 'landing.badge':['ZOMATO FOR INDIA\'S E-WASTE','भारत के ई-कचरे का ज़ोमैटो','भारताच्या ई-कचऱ्याचे झोमॅटो'],
+ 'landing.title':['Project Akrit','प्रोजेक्ट अकृत','प्रकल्प अकृत'],
+ 'landing.sub':['A closed-loop digital manifest & instant payout network connecting informal collectors and repair shops to authorized recyclers.','अनौपचारिक कबाड़ी और रिपेयर दुकानों को अधिकृत रीसाइक्लर्स से जोड़ने वाला डिजिटल मैनिफ़ेस्ट और तुरंत UPI भुगतान नेटवर्क।','अनौपचारिक भंगार गोळा करणारे आणि दुरुस्ती दुकानांना अधिकृत रीसायकलर्सशी जोडणारे डिजिटल मॅनिफेस्ट आणि त्वरित UPI पेमेंट नेटवर्क.'],
+ 'landing.step1':['STEP 1: SELECT YOUR ROLE','चरण 1: अपनी भूमिका चुनें','पायरी 1: आपली भूमिका निवडा'],
+ 'role.collector':['Collector','कबाड़ीवाला','भंगारवाला'],
+ 'role.shop':['Repair Shop','रिपेयर शॉप','दुरुस्ती दुकान'],
+ 'role.recycler':['Recycler Desk','रीसाइक्लर डेस्क','रीसायकलर डेस्क'],
+ 'role.compliance':['Brand EPR','ब्रांड EPR','ब्रँड EPR'],
+ 'role.active':['Active Role','सक्रिय भूमिका','सक्रिय भूमिका'],
+
+ 'role.kabadi.tag':['FIRST-MILE COLLECTOR','प्रथम-चरण संग्रहकर्ता','पहिल्या टप्प्यातील संकलनकर्ता'],
+ 'role.kabadi.title':['Kabadiwala (Street Collector)','कबाड़ीवाला (गली संग्रहकर्ता)','भंगारवाला (कलेक्टर)'],
+ 'role.kabadi.desc':['Get transparent CPCB floor rates (+38% vs middlemen), instant UPI payout confirmation, and QR digital manifests.','पारदर्शी CPCB न्यूनतम दर (+38% बिचौलियों से अधिक), तुरंत UPI भुगतान पुष्टि और QR डिजिटल मैनिफ़ेस्ट प्राप्त करें।','पारदर्शक CPCB किमान दर (+38% मध्यस्थांपेक्षा जास्त), त्वरित UPI पेमेंट पावती आणि QR डिजिटल मॅनिफेस्ट मिळवा.'],
+
+ 'role.shop.tag':['REPAIR ENTERPRISE','रिपेयर उद्यम','दुरुस्ती व्यवसाय'],
+ 'role.shop.title':['Electronics Repair Shop Owner','इलेक्ट्रॉनिक्स रिपेयर शॉप संचालक','इलेक्ट्रॉनिक्स दुरुस्ती दुकान मालक'],
+ 'role.shop.desc':['Monetize circuit boards & component scrap, book doorstep tempo pickups, and display your verified Green Shop Certificate.','सर्किट बोर्ड और पुर्ज़ों का कबाड़ बेचें, घर-बैठे टेम्पो पिकअप बुक करें और अपना सत्यापित ग्रीन शॉप प्रमाणपत्र प्राप्त करें।','सर्किट बोर्ड आणि सुट्या भागांचे भंगार विका, घरपोच टेम्पो पिकअप बुक करा आणि प्रमाणित ग्रीन शॉप प्रमाणपत्र मिळवा.'],
+
+ 'role.recycler.tag':['RECYCLING FACILITY','रीसाइक्लिंग सुविधा','रीसायकलिंग सुविधा'],
+ 'role.recycler.title':['MPCB Recycler Weigh Station Desk','MPCB रीसाइक्लर वज़न काँटा डेस्क','MPCB रीसायकलर वजन काटा डेस्क'],
+ 'role.recycler.desc':['Operator terminal to weigh incoming tempo handovers, detect +/-10% weight anomalies, and trigger instant UPI payouts.','टेम्पो से आए कबाड़ का डिजिटल वज़न करें, +/-10% वज़न विसंगति जाँचें और सीधे बैंक/UPI भुगतान जारी करें।','टेम्पोमधून आलेल्या भंगाराचे डिजिटल वजन करा, +/-10% वजन फरक तपासा आणि थेट बँक/UPI पेमेंट सुरू करा.'],
+
+ 'role.compliance.tag':['BRAND PRODUCER (EPR)','ब्रांड निर्माता (EPR)','ब्रँड उत्पादक (EPR)'],
+ 'role.compliance.title':['Brand EPR Compliance Officer','ब्रांड EPR अनुपालन अधिकारी','ब्रँड EPR अनुपालन अधिकारी'],
+ 'role.compliance.desc':['Monitor company-wide CPCB 70% annual targets, audit verified recycler manifests, and generate 1-click CPCB portal PDF filings.','कंपनी का CPCB 70% वार्षिक रीसाइक्लिंग लक्ष्य ट्रैक करें, सत्यापित मैनिफ़ेस्ट ऑडिट करें और 1-क्लिक CPCB रिपोर्ट तैयार करें।','कंपनीचे CPCB 70% वार्षिक रीसायकलिंग उद्दिष्ट ट्रॅक करा, सत्यापित मॅनिफेस्ट ऑडिट करा आणि 1-क्लिक CPCB अहवाल तयार करा.'],
+
+ 'auth.name_col':['Your Full Name','आपका पूरा नाम','तुमचे पूर्ण नाव'],
+ 'auth.name_col_ph':['e.g. Ramesh Patil or Sunita Kamble','जैसे: रमेश पाटिल या सुनीता कांबळे','उदा. रमेश पाटील किंवा सुनीता कांबळे'],
+ 'auth.name_shop':['Shop / Business Name','दुकान या व्यापार का नाम','दुकान किंवा व्यवसायाचे नाव'],
+ 'auth.name_shop_ph':['e.g. Lamington Mobile Care','जैसे: लेमिंगटन मोबाइल केयर','उदा. लॅमिंग्टन मोबाईल केअर'],
+ 'auth.name_rec':['Operator Name & Station','ऑपरेटर का नाम व स्टेशन','ऑपरेटरचे नाव आणि स्टेशन'],
+ 'auth.name_rec_ph':['e.g. Eco-Recycling Desk (Vasai)','जैसे: इको-रीसाइक्लिंग डेस्क (वसई)','उदा. इको-रीसायकलिंग डेस्क (वसई)'],
+ 'auth.name_comp':['Brand / Corporate Entity','ब्रांड / कंपनी का नाम','ब्रँड / कंपनीचे नाव'],
+ 'auth.name_comp_ph':['e.g. Samsung India Electronics Pvt Ltd','जैसे: सैमसंग इंडिया इलेक्ट्रॉनिक्स','उदा. सॅमसंग इंडिया इलेक्ट्रॉनिक्स'],
+ 'auth.phone':['Mobile Number (+91)','मोबाइल नंबर (+91)','मोबाईल नंबर (+91)'],
+ 'auth.email':['Corporate Work Email','कॉर्पोरेट ईमेल','कॉर्पोरेट ईमेल'],
+ 'auth.ward':['Operating Ward / Location','कार्यक्षेत्र / इलाका','कार्यक्षेत्र / परिसर'],
+ 'auth.submit':['Create Profile & Enter Dashboard','प्रोफ़ाइल बनाएँ और शुरू करें','प्रोफाइल तयार करा आणि सुरू करा'],
+ 'auth.or_demo':['OR TEST WITH PRE-LOADED DEMO ACCOUNT','या पहले से बने डेमो खाते से आज़माएँ','किंवा आधीच तयार डेमो खात्यासह चाचणी करा'],
+ 'auth.demo_btn':['Continue as Demo: {name}','डेमो के रूप में जारी रखें: {name}','डेमो म्हणून पुढे जा: {name}'],
+
+ /* navigation & common */
+ 'nav.vision':['Vision','विज़न','दृष्टिकोन'],
+ 'nav.vision_title':['Project Vision & Model','प्रोजेक्ट विज़न और मॉडल','प्रकल्प दृष्टिकोन आणि मॉडेल'],
+ 'nav.offline':['Offline','ऑफ़लाइन','ऑफलाइन'],
+ 'nav.online':['Online','ऑनलाइन','ऑनलाइन'],
+ 'nav.offline_title':['Toggle Offline Simulation','ऑफ़लाइन सिमुलेशन बदलें','ऑफलाइन सिम्युलेशन बदला'],
+ 'nav.signout':['Sign Out','लॉग आउट','लॉग आउट'],
+ 'nav.signout_title':['Sign out of this user profile','इस प्रोफ़ाइल से बाहर निकलें','या प्रोफाइलमधून बाहेर पडा'],
+ 'nav.signin':['Sign In','लॉग इन','लॉग इन'],
+ 'db.shared':['Shared data','साझा डेटा','शेअर केलेला डेटा'],
+ 'db.local':['This device only','केवल इसी डिवाइस पर','फक्त या डिव्हाइसवर'],
+ 'db.readonly':['View only for you','केवल आपके लिए','फक्त तुमच्यासाठी'],
+ 'db.error':['Sync problem','सिंक समस्या','सिंक समस्या'],
+ 'db.connecting':['Connecting...','कनेक्ट हो रहा है...','कनेक्ट होत आहे...'],
+ 'rates.ticker':['Live CPCB Rates:','लाइव CPCB दर:','लाइव्ह CPCB दर:'],
+
+ /* recycler console */
+ 'rec.scale_title':['MPCB CERTIFIED INDUSTRIAL WEIGH SCALE','MPCB प्रमाणित औद्योगिक वज़न काँटा','MPCB प्रमाणित औद्योगिक वजन काटा'],
+ 'rec.within_tol':['Within 10% CPCB Tolerance (EPR Eligible)','10% CPCB सीमा के भीतर (EPR मान्य)','10% CPCB मर्यादेत (EPR पात्र)'],
+ 'rec.exceed_tol':['Exceeds 10% Limit — Discrepancy Flag Required','10% सीमा से अधिक — विसंगति फ़्लैग ज़रूरी','10% पेक्षा जास्त फरक — त्रुटी नोंद आवश्यक'],
+ 'rec.confirm_payout':['Confirm Scale Weight & Instant Payout','काँटा वज़न पक्का करें और भुगतान करें','काटा वजन निश्चित करा आणि त्वरित पैसे द्या'],
+ 'rec.flag_btn':['Flag Discrepancy','विसंगति फ़्लैग करें','त्रुटी नोंदवा'],
+ 'rec.station_title':['Scale Weighing Station & Payout Settlement','वज़न काँटा स्टेशन और भुगतान निपटान','वजन काटा स्टेशन आणि पेमेंट सेटलमेंट'],
+ 'rec.logged_by':['Logged by generator','संग्रहकर्ता द्वारा दर्ज','संकलनकर्त्याने नोंदवलेले'],
+ 'rec.reason_lbl':['Reason for flagging','विसंगति का कारण','त्रुटीचे कारण'],
+ 'rec.flag_handover':['Flag Handover','हैंडओवर फ़्लैग करें','हँडओव्हर त्रुटी नोंदवा'],
+
  continue:['Continue','आगे बढ़ें','पुढे जा'],back:['Back','वापस','मागे'],next:['Next','आगे','पुढे'],done:['Done','हो गया','झाले'],cancel:['Cancel','रद्द करें','रद्द करा'],
  save:['Save','सहेजें','जतन करा'],confirm:['Confirm','पक्का करें','निश्चित करा'],language:['Language','भाषा','भाषा'],
  call:['Call Support','सहायता को कॉल करें','मदतीला कॉल करा'],
@@ -111,7 +180,8 @@ const CATS=[
  {id:'board',en:'Boards',hi:'बोर्ड',mr:'बोर्ड',rate:85},
  {id:'mixed',en:'Mixed',hi:'मिक्स',mr:'मिक्स',rate:18}];
 const CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));
-const catWord=c=>S.lang==='mr'?CAT[c].mr:CAT[c].hi;
+const catName=c=>CAT[c]?(CAT[c][S.lang]||CAT[c].en):c;
+const catWord=c=>CAT[c]?(CAT[c][S.lang]||CAT[c].en):c;
 const MIDDLE=.62; // what a middleman typically pays, as a share of the EPR rate (sample assumption)
 const ZONES={Dharavi:[19.0430,72.8530],Kurla:[19.0726,72.8795],Andheri:[19.1197,72.8468],'Grant Road':[18.9646,72.8140],'Navi Mumbai':[19.0330,73.0297],Thane:[19.2183,72.9781],Vasai:[19.3919,72.8397]};
 const REC={

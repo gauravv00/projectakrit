@@ -798,6 +798,75 @@ const rid4=()=>Math.random().toString(36).slice(2,6);
 /* ================= i18n ================= */
 const LANGS=[['en','EN'],['hi','हिं'],['mr','मरा']];
 const T={
+ /* landing & role selection */
+ 'landing.badge':['ZOMATO FOR INDIA\'S E-WASTE','भारत के ई-कचरे का ज़ोमैटो','भारताच्या ई-कचऱ्याचे झोमॅटो'],
+ 'landing.title':['Project Akrit','प्रोजेक्ट अकृत','प्रकल्प अकृत'],
+ 'landing.sub':['A closed-loop digital manifest & instant payout network connecting informal collectors and repair shops to authorized recyclers.','अनौपचारिक कबाड़ी और रिपेयर दुकानों को अधिकृत रीसाइक्लर्स से जोड़ने वाला डिजिटल मैनिफ़ेस्ट और तुरंत UPI भुगतान नेटवर्क।','अनौपचारिक भंगार गोळा करणारे आणि दुरुस्ती दुकानांना अधिकृत रीसायकलर्सशी जोडणारे डिजिटल मॅनिफेस्ट आणि त्वरित UPI पेमेंट नेटवर्क.'],
+ 'landing.step1':['STEP 1: SELECT YOUR ROLE','चरण 1: अपनी भूमिका चुनें','पायरी 1: आपली भूमिका निवडा'],
+ 'role.collector':['Collector','कबाड़ीवाला','भंगारवाला'],
+ 'role.shop':['Repair Shop','रिपेयर शॉप','दुरुस्ती दुकान'],
+ 'role.recycler':['Recycler Desk','रीसाइक्लर डेस्क','रीसायकलर डेस्क'],
+ 'role.compliance':['Brand EPR','ब्रांड EPR','ब्रँड EPR'],
+ 'role.active':['Active Role','सक्रिय भूमिका','सक्रिय भूमिका'],
+
+ 'role.kabadi.tag':['FIRST-MILE COLLECTOR','प्रथम-चरण संग्रहकर्ता','पहिल्या टप्प्यातील संकलनकर्ता'],
+ 'role.kabadi.title':['Kabadiwala (Street Collector)','कबाड़ीवाला (गली संग्रहकर्ता)','भंगारवाला (कलेक्टर)'],
+ 'role.kabadi.desc':['Get transparent CPCB floor rates (+38% vs middlemen), instant UPI payout confirmation, and QR digital manifests.','पारदर्शी CPCB न्यूनतम दर (+38% बिचौलियों से अधिक), तुरंत UPI भुगतान पुष्टि और QR डिजिटल मैनिफ़ेस्ट प्राप्त करें।','पारदर्शक CPCB किमान दर (+38% मध्यस्थांपेक्षा जास्त), त्वरित UPI पेमेंट पावती आणि QR डिजिटल मॅनिफेस्ट मिळवा.'],
+
+ 'role.shop.tag':['REPAIR ENTERPRISE','रिपेयर उद्यम','दुरुस्ती व्यवसाय'],
+ 'role.shop.title':['Electronics Repair Shop Owner','इलेक्ट्रॉनिक्स रिपेयर शॉप संचालक','इलेक्ट्रॉनिक्स दुरुस्ती दुकान मालक'],
+ 'role.shop.desc':['Monetize circuit boards & component scrap, book doorstep tempo pickups, and display your verified Green Shop Certificate.','सर्किट बोर्ड और पुर्ज़ों का कबाड़ बेचें, घर-बैठे टेम्पो पिकअप बुक करें और अपना सत्यापित ग्रीन शॉप प्रमाणपत्र प्राप्त करें।','सर्किट बोर्ड आणि सुट्या भागांचे भंगार विका, घरपोच टेम्पो पिकअप बुक करा आणि प्रमाणित ग्रीन शॉप प्रमाणपत्र मिळवा.'],
+
+ 'role.recycler.tag':['RECYCLING FACILITY','रीसाइक्लिंग सुविधा','रीसायकलिंग सुविधा'],
+ 'role.recycler.title':['MPCB Recycler Weigh Station Desk','MPCB रीसाइक्लर वज़न काँटा डेस्क','MPCB रीसायकलर वजन काटा डेस्क'],
+ 'role.recycler.desc':['Operator terminal to weigh incoming tempo handovers, detect +/-10% weight anomalies, and trigger instant UPI payouts.','टेम्पो से आए कबाड़ का डिजिटल वज़न करें, +/-10% वज़न विसंगति जाँचें और सीधे बैंक/UPI भुगतान जारी करें।','टेम्पोमधून आलेल्या भंगाराचे डिजिटल वजन करा, +/-10% वजन फरक तपासा आणि थेट बँक/UPI पेमेंट सुरू करा.'],
+
+ 'role.compliance.tag':['BRAND PRODUCER (EPR)','ब्रांड निर्माता (EPR)','ब्रँड उत्पादक (EPR)'],
+ 'role.compliance.title':['Brand EPR Compliance Officer','ब्रांड EPR अनुपालन अधिकारी','ब्रँड EPR अनुपालन अधिकारी'],
+ 'role.compliance.desc':['Monitor company-wide CPCB 70% annual targets, audit verified recycler manifests, and generate 1-click CPCB portal PDF filings.','कंपनी का CPCB 70% वार्षिक रीसाइक्लिंग लक्ष्य ट्रैक करें, सत्यापित मैनिफ़ेस्ट ऑडिट करें और 1-क्लिक CPCB रिपोर्ट तैयार करें।','कंपनीचे CPCB 70% वार्षिक रीसायकलिंग उद्दिष्ट ट्रॅक करा, सत्यापित मॅनिफेस्ट ऑडिट करा आणि 1-क्लिक CPCB अहवाल तयार करा.'],
+
+ 'auth.name_col':['Your Full Name','आपका पूरा नाम','तुमचे पूर्ण नाव'],
+ 'auth.name_col_ph':['e.g. Ramesh Patil or Sunita Kamble','जैसे: रमेश पाटिल या सुनीता कांबळे','उदा. रमेश पाटील किंवा सुनीता कांबळे'],
+ 'auth.name_shop':['Shop / Business Name','दुकान या व्यापार का नाम','दुकान किंवा व्यवसायाचे नाव'],
+ 'auth.name_shop_ph':['e.g. Lamington Mobile Care','जैसे: लेमिंगटन मोबाइल केयर','उदा. लॅमिंग्टन मोबाईल केअर'],
+ 'auth.name_rec':['Operator Name & Station','ऑपरेटर का नाम व स्टेशन','ऑपरेटरचे नाव आणि स्टेशन'],
+ 'auth.name_rec_ph':['e.g. Eco-Recycling Desk (Vasai)','जैसे: इको-रीसाइक्लिंग डेस्क (वसई)','उदा. इको-रीसायकलिंग डेस्क (वसई)'],
+ 'auth.name_comp':['Brand / Corporate Entity','ब्रांड / कंपनी का नाम','ब्रँड / कंपनीचे नाव'],
+ 'auth.name_comp_ph':['e.g. Samsung India Electronics Pvt Ltd','जैसे: सैमसंग इंडिया इलेक्ट्रॉनिक्स','उदा. सॅमसंग इंडिया इलेक्ट्रॉनिक्स'],
+ 'auth.phone':['Mobile Number (+91)','मोबाइल नंबर (+91)','मोबाईल नंबर (+91)'],
+ 'auth.email':['Corporate Work Email','कॉर्पोरेट ईमेल','कॉर्पोरेट ईमेल'],
+ 'auth.ward':['Operating Ward / Location','कार्यक्षेत्र / इलाका','कार्यक्षेत्र / परिसर'],
+ 'auth.submit':['Create Profile & Enter Dashboard','प्रोफ़ाइल बनाएँ और शुरू करें','प्रोफाइल तयार करा आणि सुरू करा'],
+ 'auth.or_demo':['OR TEST WITH PRE-LOADED DEMO ACCOUNT','या पहले से बने डेमो खाते से आज़माएँ','किंवा आधीच तयार डेमो खात्यासह चाचणी करा'],
+ 'auth.demo_btn':['Continue as Demo: {name}','डेमो के रूप में जारी रखें: {name}','डेमो म्हणून पुढे जा: {name}'],
+
+ /* navigation & common */
+ 'nav.vision':['Vision','विज़न','दृष्टिकोन'],
+ 'nav.vision_title':['Project Vision & Model','प्रोजेक्ट विज़न और मॉडल','प्रकल्प दृष्टिकोन आणि मॉडेल'],
+ 'nav.offline':['Offline','ऑफ़लाइन','ऑफलाइन'],
+ 'nav.online':['Online','ऑनलाइन','ऑनलाइन'],
+ 'nav.offline_title':['Toggle Offline Simulation','ऑफ़लाइन सिमुलेशन बदलें','ऑफलाइन सिम्युलेशन बदला'],
+ 'nav.signout':['Sign Out','लॉग आउट','लॉग आउट'],
+ 'nav.signout_title':['Sign out of this user profile','इस प्रोफ़ाइल से बाहर निकलें','या प्रोफाइलमधून बाहेर पडा'],
+ 'nav.signin':['Sign In','लॉग इन','लॉग इन'],
+ 'db.shared':['Shared data','साझा डेटा','शेअर केलेला डेटा'],
+ 'db.local':['This device only','केवल इसी डिवाइस पर','फक्त या डिव्हाइसवर'],
+ 'db.readonly':['View only for you','केवल आपके लिए','फक्त तुमच्यासाठी'],
+ 'db.error':['Sync problem','सिंक समस्या','सिंक समस्या'],
+ 'db.connecting':['Connecting...','कनेक्ट हो रहा है...','कनेक्ट होत आहे...'],
+ 'rates.ticker':['Live CPCB Rates:','लाइव CPCB दर:','लाइव्ह CPCB दर:'],
+
+ /* recycler console */
+ 'rec.scale_title':['MPCB CERTIFIED INDUSTRIAL WEIGH SCALE','MPCB प्रमाणित औद्योगिक वज़न काँटा','MPCB प्रमाणित औद्योगिक वजन काटा'],
+ 'rec.within_tol':['Within 10% CPCB Tolerance (EPR Eligible)','10% CPCB सीमा के भीतर (EPR मान्य)','10% CPCB मर्यादेत (EPR पात्र)'],
+ 'rec.exceed_tol':['Exceeds 10% Limit — Discrepancy Flag Required','10% सीमा से अधिक — विसंगति फ़्लैग ज़रूरी','10% पेक्षा जास्त फरक — त्रुटी नोंद आवश्यक'],
+ 'rec.confirm_payout':['Confirm Scale Weight & Instant Payout','काँटा वज़न पक्का करें और भुगतान करें','काटा वजन निश्चित करा आणि त्वरित पैसे द्या'],
+ 'rec.flag_btn':['Flag Discrepancy','विसंगति फ़्लैग करें','त्रुटी नोंदवा'],
+ 'rec.station_title':['Scale Weighing Station & Payout Settlement','वज़न काँटा स्टेशन और भुगतान निपटान','वजन काटा स्टेशन आणि पेमेंट सेटलमेंट'],
+ 'rec.logged_by':['Logged by generator','संग्रहकर्ता द्वारा दर्ज','संकलनकर्त्याने नोंदवलेले'],
+ 'rec.reason_lbl':['Reason for flagging','विसंगति का कारण','त्रुटीचे कारण'],
+ 'rec.flag_handover':['Flag Handover','हैंडओवर फ़्लैग करें','हँडओव्हर त्रुटी नोंदवा'],
+
  continue:['Continue','आगे बढ़ें','पुढे जा'],back:['Back','वापस','मागे'],next:['Next','आगे','पुढे'],done:['Done','हो गया','झाले'],cancel:['Cancel','रद्द करें','रद्द करा'],
  save:['Save','सहेजें','जतन करा'],confirm:['Confirm','पक्का करें','निश्चित करा'],language:['Language','भाषा','भाषा'],
  call:['Call Support','सहायता को कॉल करें','मदतीला कॉल करा'],
@@ -892,7 +961,8 @@ const CATS=[
  {id:'board',en:'Boards',hi:'बोर्ड',mr:'बोर्ड',rate:85},
  {id:'mixed',en:'Mixed',hi:'मिक्स',mr:'मिक्स',rate:18}];
 const CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));
-const catWord=c=>S.lang==='mr'?CAT[c].mr:CAT[c].hi;
+const catName=c=>CAT[c]?(CAT[c][S.lang]||CAT[c].en):c;
+const catWord=c=>CAT[c]?(CAT[c][S.lang]||CAT[c].en):c;
 const MIDDLE=.62; // what a middleman typically pays, as a share of the EPR rate (sample assumption)
 const ZONES={Dharavi:[19.0430,72.8530],Kurla:[19.0726,72.8795],Andheri:[19.1197,72.8468],'Grant Road':[18.9646,72.8140],'Navi Mumbai':[19.0330,73.0297],Thane:[19.2183,72.9781],Vasai:[19.3919,72.8397]};
 const REC={
@@ -1251,7 +1321,7 @@ function samplePhoto(){const c=document.createElement('canvas');c.width=c.height
 function cacheSave(){try{const o=Object.values(S.remote.m).slice(-200).map(m=>({...m,photo:null}));localStorage.setItem('akrit.cache',JSON.stringify(o))}catch(e){}}
 function cacheLoad(){try{const a=JSON.parse(localStorage.getItem('akrit.cache')||'[]');const o={};a.forEach(m=>{o[m.id]=m});S.remote.m=o}catch(e){}}
 const relDay=ts=>{const d=Math.round((sod(ts)-sod(Date.now()))/DAY);return d===0?'today':d===1?'tomorrow':new Date(ts).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'})};
-const dbLabel=()=>({live:['Shared data','dotlive'],local:['This device only','dotlive off'],readonly:['View only for you','dotlive off'],error:['Sync problem','dotlive off'],connecting:['Connecting','dotlive off']}[S.dbState]||['','dotlive off']);
+const dbLabel=()=>({live:[t('db.shared'),'dotlive'],local:[t('db.local'),'dotlive off'],readonly:[t('db.readonly'),'dotlive off'],error:[t('db.error'),'dotlive off'],connecting:[t('db.connecting'),'dotlive off']}[S.dbState]||['','dotlive off']);
 
 /* ================= unified app header ================= */
 function roleMeta(){
@@ -1277,7 +1347,7 @@ function demobar(){
  const isLoggedIn = (S.view === 'app' && S.role) || S.view === 'recycler';
 
  return`<header class="app-header"><div class="gut"><div class="col wide nav-inner">
-  <button type="button" class="nav-brand" data-act="home" title="Go to Project Akrit Home">
+  <button type="button" class="nav-brand" data-act="home" title="Akrit">
     <span class="brand-icon">${ic('mark')}</span>
     <span class="brand-text">Akrit <small>E-Waste</small></span>
   </button>
@@ -1294,22 +1364,22 @@ function demobar(){
 
   <div class="nav-actions">
     ${langBar()}
-    <button type="button" class="nav-btn" data-act="about-open" title="Project Vision & Model">${ic('shield')}<span class="hide-sm">Vision</span></button>
-    <button type="button" class="nav-btn ${S.offline?'off':''}" data-act="offline" title="Toggle Offline Simulation">
-      ${ic('wifioff')}<span class="hide-sm">${S.offline?'Offline':'Online'}</span>
+    <button type="button" class="nav-btn" data-act="about-open" title="${t('nav.vision_title')}">${ic('shield')}<span class="hide-sm">${t('nav.vision')}</span></button>
+    <button type="button" class="nav-btn ${S.offline?'off':''}" data-act="offline" title="${t('nav.offline_title')}">
+      ${ic('wifioff')}<span class="hide-sm">${S.offline?t('nav.offline'):t('nav.online')}</span>
     </button>
     ${isLoggedIn ? `
-      <button type="button" class="nav-btn" data-act="sign-out" title="Sign out of this user profile" style="color:var(--bad);border-color:var(--bad-soft)">
-        ${ic('logout')}<span class="hide-sm">Sign Out</span>
+      <button type="button" class="nav-btn" data-act="sign-out" title="${t('nav.signout_title')}" style="color:var(--bad);border-color:var(--bad-soft)">
+        ${ic('logout')}<span class="hide-sm">${t('nav.signout')}</span>
       </button>
     ` : `
-      <button type="button" class="btn btn-primary btn-sm" data-act="home">Sign In</button>
+      <button type="button" class="btn btn-primary btn-sm" data-act="home">${t('nav.signin')}</button>
     `}
     <span class="status-pill ${cls}" title="${lab}">
       <span class="status-dot"></span><span class="hide-sm">${lab}</span>
     </span>
   </div>
- </div></div></header>`
+ </div></div></header>`;
 }
 
 function render(){
@@ -1353,39 +1423,39 @@ function viewSelect(){
 
  const roles = {
   kabadi: {
-   tag: 'FIRST-MILE COLLECTOR',
-   title: 'Kabadiwala (Street Collector)',
+   tag: t('role.kabadi.tag'),
+   title: t('role.kabadi.title'),
    icon: 'truck',
-   desc: 'Get transparent CPCB floor rates (+38% vs middlemen), instant UPI payout confirmation, and QR digital manifests.',
-   nameLabel: 'Your Full Name',
-   namePlaceholder: 'e.g. Ramesh Patil or Sunita Kamble',
+   desc: t('role.kabadi.desc'),
+   nameLabel: t('auth.name_col'),
+   namePlaceholder: t('auth.name_col_ph'),
    demo: DEMO_PROFILES.kabadi
   },
   shop: {
-   tag: 'REPAIR ENTERPRISE',
-   title: 'Electronics Repair Shop Owner',
+   tag: t('role.shop.tag'),
+   title: t('role.shop.title'),
    icon: 'wrench',
-   desc: 'Monetize circuit boards & component scrap, book doorstep tempo pickups, and display your verified Green Shop Certificate.',
-   nameLabel: 'Shop / Business Name',
-   namePlaceholder: 'e.g. Lamington Mobile Care',
+   desc: t('role.shop.desc'),
+   nameLabel: t('auth.name_shop'),
+   namePlaceholder: t('auth.name_shop_ph'),
    demo: DEMO_PROFILES.shop
   },
   recdesk: {
-   tag: 'RECYCLING FACILITY',
-   title: 'MPCB Recycler Weigh Station Desk',
+   tag: t('role.recycler.tag'),
+   title: t('role.recycler.title'),
    icon: 'truck',
-   desc: 'Operator terminal to weigh incoming tempo handovers, detect +/-10% weight anomalies, and trigger instant UPI payouts.',
-   nameLabel: 'Operator Name & Station',
-   namePlaceholder: 'e.g. Eco-Recycling Desk (Vasai)',
+   desc: t('role.recycler.desc'),
+   nameLabel: t('auth.name_rec'),
+   namePlaceholder: t('auth.name_rec_ph'),
    demo: DEMO_PROFILES.recdesk
   },
   compliance: {
-   tag: 'BRAND PRODUCER (EPR)',
-   title: 'Brand EPR Compliance Officer',
+   tag: t('role.compliance.tag'),
+   title: t('role.compliance.title'),
    icon: 'building',
-   desc: 'Monitor company-wide CPCB 70% annual targets, audit verified recycler manifests, and generate 1-click CPCB portal PDF filings.',
-   nameLabel: 'Brand / Corporate Entity',
-   namePlaceholder: 'e.g. Samsung India Electronics Pvt Ltd',
+   desc: t('role.compliance.desc'),
+   nameLabel: t('auth.name_comp'),
+   namePlaceholder: t('auth.name_comp_ph'),
    demo: DEMO_PROFILES.compliance
   }
  };
@@ -1394,31 +1464,31 @@ function viewSelect(){
 
  return col(`<div class="page landing-portal">
   <div class="landing-hero">
-   <span class="badge">ZOMATO FOR INDIA'S E-WASTE</span>
-   <h1>Project Akrit</h1>
-   <p>A closed-loop digital manifest & instant payout network connecting informal collectors and repair shops to authorized recyclers.</p>
+   <span class="badge">${t('landing.badge')}</span>
+   <h1>${t('landing.title')}</h1>
+   <p>${t('landing.sub')}</p>
   </div>
 
-  <div class="eyebrow" style="text-align:center;margin-bottom:10px">STEP 1: SELECT YOUR ROLE</div>
+  <div class="eyebrow" style="text-align:center;margin-bottom:10px">${t('landing.step1')}</div>
   <div class="role-tabs">
    <button type="button" class="role-tab-btn ${sel==='kabadi'?'active':''}" data-act="sel-role" data-v="kabadi">
-     ${ic('truck')}<span>Collector</span>
+     ${ic('truck')}<span>${t('role.collector')}</span>
    </button>
    <button type="button" class="role-tab-btn ${sel==='shop'?'active':''}" data-act="sel-role" data-v="shop">
-     ${ic('wrench')}<span>Repair Shop</span>
+     ${ic('wrench')}<span>${t('role.shop')}</span>
    </button>
    <button type="button" class="role-tab-btn ${sel==='recdesk'?'active':''}" data-act="sel-role" data-v="recdesk">
-     ${ic('truck')}<span>Recycler Desk</span>
+     ${ic('truck')}<span>${t('role.recycler')}</span>
    </button>
    <button type="button" class="role-tab-btn ${sel==='compliance'?'active':''}" data-act="sel-role" data-v="compliance">
-     ${ic('building')}<span>Brand EPR</span>
+     ${ic('building')}<span>${t('role.compliance')}</span>
    </button>
   </div>
 
   <div class="auth-box">
    <div class="row sp" style="margin-bottom:6px">
      <span class="eyebrow">${r.tag}</span>
-     <span class="chip ok">${ic('check')}Active Role</span>
+     <span class="chip ok">${ic('check')}${t('role.active')}</span>
    </div>
    <h2 style="font-size:1.25rem;margin-bottom:4px">${r.title}</h2>
    <p class="muted" style="font-size:0.86rem;line-height:1.45;margin-bottom:16px">${r.desc}</p>
@@ -1431,7 +1501,7 @@ function viewSelect(){
 
     ${sel !== 'compliance' ? `
       <div class="field">
-        <label for="f-phone">Mobile Number (+91)</label>
+        <label for="f-phone">${t('auth.phone')}</label>
         <div class="row">
           <span class="chip mute" style="min-height:48px;padding:0 12px;font-size:1rem">+91</span>
           <input id="f-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX" value="${esc(S.ui.authPhone||'')}" data-bind="ui.authPhone" required>
@@ -1439,13 +1509,13 @@ function viewSelect(){
       </div>
     ` : `
       <div class="field">
-        <label for="f-email">Corporate Work Email</label>
+        <label for="f-email">${t('auth.email')}</label>
         <input id="f-email" type="email" placeholder="compliance.officer@brand.com" value="${esc(S.ui.authEmail||'')}" data-bind="ui.authEmail" required>
       </div>
     `}
 
     <div class="field">
-      <label for="f-zone">Operating Ward / Location</label>
+      <label for="f-zone">${t('auth.ward')}</label>
       <select id="f-zone" data-bind="ui.authZone">
         <option value="Dharavi" ${(S.ui.authZone==='Dharavi'||!S.ui.authZone)?'selected':''}>Dharavi, Mumbai</option>
         <option value="Kurla" ${S.ui.authZone==='Kurla'?'selected':''}>Kurla, Mumbai</option>
@@ -1458,16 +1528,16 @@ function viewSelect(){
     </div>
 
     <button type="button" class="btn btn-primary btn-block" style="min-height:50px;font-size:1.05rem;font-weight:700" data-act="auth-submit">
-      Create Profile & Enter Dashboard
+      ${t('auth.submit')}
     </button>
    </form>
 
    <div class="demo-divider">
-     <span>OR TEST WITH PRE-LOADED DEMO ACCOUNT</span>
+     <span>${t('auth.or_demo')}</span>
    </div>
 
    <button type="button" class="btn btn-ghost btn-block" style="border:1.5px dashed var(--line);min-height:46px;font-size:0.88rem" data-act="demo-login" data-v="${sel}">
-     ${ic('user')} Continue as Demo: <b>${esc(r.demo.name || r.demo.shopName || r.demo.company)}</b>
+     ${ic('user')} ${t('auth.demo_btn', { name: r.demo.name || r.demo.shopName || r.demo.company })}
    </button>
   </div>
  </div>`);
@@ -1538,7 +1608,7 @@ function kHome(){
  const tot=sum(td,val),conf=sum(td.filter(m=>m.status==='verified'),amountOf),wait=tot-conf,extra=tot*(1-MIDDLE),wk=ms.filter(m=>m.pickupAt>=Date.now()-7*DAY).length;
  return`<div class="stack" style="gap:16px">
   <div class="row wrap" style="gap:6px;font-size:.78rem;background:var(--surface);padding:8px 12px;border-radius:12px;border:1px solid var(--line);justify-content:space-between">
-    <span class="muted">Live CPCB Rates:</span><span>📱 Phone: <b>₹40/kg</b></span><span>💻 Laptop: <b>₹32/kg</b></span><span>⚡ Board: <b>₹85/kg</b></span>
+    <span class="muted">${t('rates.ticker')}</span><span>📱 ${catName('phone')}: <b>${inr(CAT.phone.rate)}/kg</b></span><span>💻 ${catName('laptop')}: <b>${inr(CAT.laptop.rate)}/kg</b></span><span>⚡ ${catName('board')}: <b>${inr(CAT.board.rate)}/kg</b></span>
   </div>
   <button type="button" class="cta-big" data-act="log">${ic('camera')}<b>${t('logcta')}</b><span>${t('logsub')}</span></button>
   <div class="stats"><div class="card stat big"><div class="v" id="todayv">${inr(tot)}</div><div class="l">${t('today')}</div>${wait>0?`<div class="l" style="margin-top:6px">${inr(conf)} ${t('confirmed')} · ${inr(wait)} ${t('waiting')}</div>`:''}</div><div class="card stat"><div class="v">${wk}</div><div class="l">${t('week')}</div></div></div>
@@ -1951,16 +2021,16 @@ function viewRecycler(){
   const r=REC[m.rid];
   const dl=d.kg-m.wl, pct=Math.abs(dl)/m.wl*100;
   const tolClass = pct<=10 ? 'ok' : pct<=15 ? 'warn' : 'bad';
-  const tolText = pct<=10 ? '✓ Within 10% CPCB Tolerance (EPR Eligible)' : '⚠️ Exceeds 10% Limit — Discrepancy Flag Required';
+  const tolText = pct<=10 ? ('✓ ' + t('rec.within_tol')) : ('⚠️ ' + t('rec.exceed_tol'));
 
   b=`<button type="button" class="btn btn-ghost btn-sm" style="margin-bottom:12px" data-act="rd-back">${ic('back')}${t('back')}</button>
   <div class="card"><div class="row" style="align-items:flex-start">${photoOrIcon(m,'thumb')}
    <div class="grow"><div class="mono" style="font-weight:700">${m.id}</div><div>${CAT[m.cat].en} · ${genLabel(m)}</div><div class="muted" style="font-size:.85rem">${m.zone} · picked up ${fmtDT(m.pickupAt)}</div></div>
-  </div><hr><div class="row sp"><span class="muted">Logged by generator</span><b class="num">${nf(m.wl)} kg</b></div></div>
+  </div><hr><div class="row sp"><span class="muted">${t('rec.logged_by')}</span><b class="num">${nf(m.wl)} kg</b></div></div>
 
   <div class="card" style="margin-top:12px">
    <div class="scale-console" style="margin-bottom:16px">
-    <div class="brand">⚖️ MPCB CERTIFIED INDUSTRIAL WEIGH SCALE</div>
+    <div class="brand">⚖️ ${t('rec.scale_title')}</div>
     <div class="readout"><output id="rdkg" aria-live="polite">${nf(d.kg)}</output><span class="unit">KG</span></div>
     <div class="tolerance-pill ${tolClass}">
       ${ic(pct<=10?'check':'alert')} ${tolText} (${dl>=0?'+':''}${nf(dl)} kg, ${pct.toFixed(1)}%)
@@ -1974,14 +2044,14 @@ function viewRecycler(){
     <button type="button" class="btn btn-ghost" style="min-width:54px" data-hold="1" data-for="rd">+1 kg</button>
    </div>
 
-   ${d.flag?`<div class="field"><span class="lbl">Reason for flagging</span><div class="seg" role="radiogroup">${['Weight differs by >10%','Photo does not match','Wrong category','Damaged / Non-recyclable'].map(x=>`<button type="button" role="radio" aria-checked="${d.reason===x}" data-act="rd-reason" data-v="${x}">${x}</button>`).join('')}</div></div><div class="row wrap"><button type="button" class="btn btn-primary grow" style="background:var(--bad)" data-act="rd-flag-ok">${ic('x')}Flag Handover</button><button type="button" class="btn btn-ghost" data-act="rd-flag">${t('cancel')}</button></div>`
-   :`<div class="row wrap"><button type="button" class="btn btn-primary grow" style="background:var(--ok-strong);min-height:54px;font-size:1.1rem" data-act="rd-ok">${ic('check')}Confirm Scale Weight & Payout</button><button type="button" class="btn btn-ghost" data-act="rd-flag">${ic('alert')}Flag Discrepancy</button></div>`}
+   ${d.flag?`<div class="field"><span class="lbl">${t('rec.reason_lbl')}</span><div class="seg" role="radiogroup">${['Weight differs by >10%','Photo does not match','Wrong category','Damaged / Non-recyclable'].map(x=>`<button type="button" role="radio" aria-checked="${d.reason===x}" data-act="rd-reason" data-v="${x}">${x}</button>`).join('')}</div></div><div class="row wrap"><button type="button" class="btn btn-primary grow" style="background:var(--bad)" data-act="rd-flag-ok">${ic('x')}${t('rec.flag_handover')}</button><button type="button" class="btn btn-ghost" data-act="rd-flag">${t('cancel')}</button></div>`
+   :`<div class="row wrap"><button type="button" class="btn btn-primary grow" style="background:var(--ok-strong);min-height:54px;font-size:1.1rem" data-act="rd-ok">${ic('check')}${t('rec.confirm_payout')}</button><button type="button" class="btn btn-ghost" data-act="rd-flag">${ic('alert')}${t('rec.flag_btn')}</button></div>`}
   </div>
   <p class="muted" style="font-size:.82rem;margin-top:10px">${esc(r.name)} · ${r.lic}</p>`;
  }
  else b=`<div class="field"><label for="rd-r">Active Recycling Facility</label><select id="rd-r" data-bind="ui.rd.rid">${Object.values(REC).map(r=>`<option value="${r.id}" ${d.rid===r.id?'selected':''}>${r.name} (${r.base})</option>`).join('')}</select></div><div class="field"><label for="rd-q">Scan or Search Handover Manifest</label><input id="rd-q" type="search" placeholder="Search AKR-XXXX or Generator..." data-bind="ui.rd.q" value="${esc(d.q)}"></div><div id="rdlist">${rdList()}</div>`;
 
- return col(`<main class="page"><div class="card flat" style="background:var(--primary-soft);border-left:4px solid var(--primary);margin-bottom:14px;padding:12px 16px"><div class="sub" style="font-size:0.75rem">MPCB Registered Recycling Facility Desk</div><h2 style="font-size:1.25rem">Scale Weighing Station & Payout Settlement</h2></div>${b}</main>`);
+ return col(`<main class="page"><div class="card flat" style="background:var(--primary-soft);border-left:4px solid var(--primary);margin-bottom:14px;padding:12px 16px"><div class="sub" style="font-size:0.75rem">MPCB Registered Recycling Facility Desk</div><h2 style="font-size:1.25rem">${t('rec.station_title')}</h2></div>${b}</main>`);
 }
 function rdDelta(m){const d=rdState(),dl=d.kg-m.wl,p=Math.abs(dl)/m.wl*100;return`${dl>=0?'+':''}${nf(dl)} kg (${(dl/m.wl*100).toFixed(1)}%) against logged weight${p>10?' · will be flagged':''}`}
 function rdAdj(dv){const d=rdState(),m=getM(d.open);if(!m)return;d.kg=Math.max(.1,Math.round((d.kg+dv)*10)/10);const a=$('#rdkg'),b=$('#rdd');if(a)a.textContent=nf(d.kg);if(b)b.textContent=rdDelta(m)}

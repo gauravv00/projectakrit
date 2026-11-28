@@ -128,16 +128,16 @@ function viewRecycler(){
   const r=REC[m.rid];
   const dl=d.kg-m.wl, pct=Math.abs(dl)/m.wl*100;
   const tolClass = pct<=10 ? 'ok' : pct<=15 ? 'warn' : 'bad';
-  const tolText = pct<=10 ? '✓ Within 10% CPCB Tolerance (EPR Eligible)' : '⚠️ Exceeds 10% Limit — Discrepancy Flag Required';
+  const tolText = pct<=10 ? ('✓ ' + t('rec.within_tol')) : ('⚠️ ' + t('rec.exceed_tol'));
 
   b=`<button type="button" class="btn btn-ghost btn-sm" style="margin-bottom:12px" data-act="rd-back">${ic('back')}${t('back')}</button>
   <div class="card"><div class="row" style="align-items:flex-start">${photoOrIcon(m,'thumb')}
    <div class="grow"><div class="mono" style="font-weight:700">${m.id}</div><div>${CAT[m.cat].en} · ${genLabel(m)}</div><div class="muted" style="font-size:.85rem">${m.zone} · picked up ${fmtDT(m.pickupAt)}</div></div>
-  </div><hr><div class="row sp"><span class="muted">Logged by generator</span><b class="num">${nf(m.wl)} kg</b></div></div>
+  </div><hr><div class="row sp"><span class="muted">${t('rec.logged_by')}</span><b class="num">${nf(m.wl)} kg</b></div></div>
 
   <div class="card" style="margin-top:12px">
    <div class="scale-console" style="margin-bottom:16px">
-    <div class="brand">⚖️ MPCB CERTIFIED INDUSTRIAL WEIGH SCALE</div>
+    <div class="brand">⚖️ ${t('rec.scale_title')}</div>
     <div class="readout"><output id="rdkg" aria-live="polite">${nf(d.kg)}</output><span class="unit">KG</span></div>
     <div class="tolerance-pill ${tolClass}">
       ${ic(pct<=10?'check':'alert')} ${tolText} (${dl>=0?'+':''}${nf(dl)} kg, ${pct.toFixed(1)}%)
@@ -151,14 +151,14 @@ function viewRecycler(){
     <button type="button" class="btn btn-ghost" style="min-width:54px" data-hold="1" data-for="rd">+1 kg</button>
    </div>
 
-   ${d.flag?`<div class="field"><span class="lbl">Reason for flagging</span><div class="seg" role="radiogroup">${['Weight differs by >10%','Photo does not match','Wrong category','Damaged / Non-recyclable'].map(x=>`<button type="button" role="radio" aria-checked="${d.reason===x}" data-act="rd-reason" data-v="${x}">${x}</button>`).join('')}</div></div><div class="row wrap"><button type="button" class="btn btn-primary grow" style="background:var(--bad)" data-act="rd-flag-ok">${ic('x')}Flag Handover</button><button type="button" class="btn btn-ghost" data-act="rd-flag">${t('cancel')}</button></div>`
-   :`<div class="row wrap"><button type="button" class="btn btn-primary grow" style="background:var(--ok-strong);min-height:54px;font-size:1.1rem" data-act="rd-ok">${ic('check')}Confirm Scale Weight & Payout</button><button type="button" class="btn btn-ghost" data-act="rd-flag">${ic('alert')}Flag Discrepancy</button></div>`}
+   ${d.flag?`<div class="field"><span class="lbl">${t('rec.reason_lbl')}</span><div class="seg" role="radiogroup">${['Weight differs by >10%','Photo does not match','Wrong category','Damaged / Non-recyclable'].map(x=>`<button type="button" role="radio" aria-checked="${d.reason===x}" data-act="rd-reason" data-v="${x}">${x}</button>`).join('')}</div></div><div class="row wrap"><button type="button" class="btn btn-primary grow" style="background:var(--bad)" data-act="rd-flag-ok">${ic('x')}${t('rec.flag_handover')}</button><button type="button" class="btn btn-ghost" data-act="rd-flag">${t('cancel')}</button></div>`
+   :`<div class="row wrap"><button type="button" class="btn btn-primary grow" style="background:var(--ok-strong);min-height:54px;font-size:1.1rem" data-act="rd-ok">${ic('check')}${t('rec.confirm_payout')}</button><button type="button" class="btn btn-ghost" data-act="rd-flag">${ic('alert')}${t('rec.flag_btn')}</button></div>`}
   </div>
   <p class="muted" style="font-size:.82rem;margin-top:10px">${esc(r.name)} · ${r.lic}</p>`;
  }
  else b=`<div class="field"><label for="rd-r">Active Recycling Facility</label><select id="rd-r" data-bind="ui.rd.rid">${Object.values(REC).map(r=>`<option value="${r.id}" ${d.rid===r.id?'selected':''}>${r.name} (${r.base})</option>`).join('')}</select></div><div class="field"><label for="rd-q">Scan or Search Handover Manifest</label><input id="rd-q" type="search" placeholder="Search AKR-XXXX or Generator..." data-bind="ui.rd.q" value="${esc(d.q)}"></div><div id="rdlist">${rdList()}</div>`;
 
- return col(`<main class="page"><div class="card flat" style="background:var(--primary-soft);border-left:4px solid var(--primary);margin-bottom:14px;padding:12px 16px"><div class="sub" style="font-size:0.75rem">MPCB Registered Recycling Facility Desk</div><h2 style="font-size:1.25rem">Scale Weighing Station & Payout Settlement</h2></div>${b}</main>`);
+ return col(`<main class="page"><div class="card flat" style="background:var(--primary-soft);border-left:4px solid var(--primary);margin-bottom:14px;padding:12px 16px"><div class="sub" style="font-size:0.75rem">MPCB Registered Recycling Facility Desk</div><h2 style="font-size:1.25rem">${t('rec.station_title')}</h2></div>${b}</main>`);
 }
 function rdDelta(m){const d=rdState(),dl=d.kg-m.wl,p=Math.abs(dl)/m.wl*100;return`${dl>=0?'+':''}${nf(dl)} kg (${(dl/m.wl*100).toFixed(1)}%) against logged weight${p>10?' · will be flagged':''}`}
 function rdAdj(dv){const d=rdState(),m=getM(d.open);if(!m)return;d.kg=Math.max(.1,Math.round((d.kg+dv)*10)/10);const a=$('#rdkg'),b=$('#rdd');if(a)a.textContent=nf(d.kg);if(b)b.textContent=rdDelta(m)}

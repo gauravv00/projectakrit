@@ -15,7 +15,7 @@ function samplePhoto(){const c=document.createElement('canvas');c.width=c.height
 function cacheSave(){try{const o=Object.values(S.remote.m).slice(-200).map(m=>({...m,photo:null}));localStorage.setItem('akrit.cache',JSON.stringify(o))}catch(e){}}
 function cacheLoad(){try{const a=JSON.parse(localStorage.getItem('akrit.cache')||'[]');const o={};a.forEach(m=>{o[m.id]=m});S.remote.m=o}catch(e){}}
 const relDay=ts=>{const d=Math.round((sod(ts)-sod(Date.now()))/DAY);return d===0?'today':d===1?'tomorrow':new Date(ts).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'})};
-const dbLabel=()=>({live:['Shared data','dotlive'],local:['This device only','dotlive off'],readonly:['View only for you','dotlive off'],error:['Sync problem','dotlive off'],connecting:['Connecting','dotlive off']}[S.dbState]||['','dotlive off']);
+const dbLabel=()=>({live:[t('db.shared'),'dotlive'],local:[t('db.local'),'dotlive off'],readonly:[t('db.readonly'),'dotlive off'],error:[t('db.error'),'dotlive off'],connecting:[t('db.connecting'),'dotlive off']}[S.dbState]||['','dotlive off']);
 
 /* ================= unified app header ================= */
 function roleMeta(){
@@ -41,7 +41,7 @@ function demobar(){
  const isLoggedIn = (S.view === 'app' && S.role) || S.view === 'recycler';
 
  return`<header class="app-header"><div class="gut"><div class="col wide nav-inner">
-  <button type="button" class="nav-brand" data-act="home" title="Go to Project Akrit Home">
+  <button type="button" class="nav-brand" data-act="home" title="Akrit">
     <span class="brand-icon">${ic('mark')}</span>
     <span class="brand-text">Akrit <small>E-Waste</small></span>
   </button>
@@ -58,22 +58,22 @@ function demobar(){
 
   <div class="nav-actions">
     ${langBar()}
-    <button type="button" class="nav-btn" data-act="about-open" title="Project Vision & Model">${ic('shield')}<span class="hide-sm">Vision</span></button>
-    <button type="button" class="nav-btn ${S.offline?'off':''}" data-act="offline" title="Toggle Offline Simulation">
-      ${ic('wifioff')}<span class="hide-sm">${S.offline?'Offline':'Online'}</span>
+    <button type="button" class="nav-btn" data-act="about-open" title="${t('nav.vision_title')}">${ic('shield')}<span class="hide-sm">${t('nav.vision')}</span></button>
+    <button type="button" class="nav-btn ${S.offline?'off':''}" data-act="offline" title="${t('nav.offline_title')}">
+      ${ic('wifioff')}<span class="hide-sm">${S.offline?t('nav.offline'):t('nav.online')}</span>
     </button>
     ${isLoggedIn ? `
-      <button type="button" class="nav-btn" data-act="sign-out" title="Sign out of this user profile" style="color:var(--bad);border-color:var(--bad-soft)">
-        ${ic('logout')}<span class="hide-sm">Sign Out</span>
+      <button type="button" class="nav-btn" data-act="sign-out" title="${t('nav.signout_title')}" style="color:var(--bad);border-color:var(--bad-soft)">
+        ${ic('logout')}<span class="hide-sm">${t('nav.signout')}</span>
       </button>
     ` : `
-      <button type="button" class="btn btn-primary btn-sm" data-act="home">Sign In</button>
+      <button type="button" class="btn btn-primary btn-sm" data-act="home">${t('nav.signin')}</button>
     `}
     <span class="status-pill ${cls}" title="${lab}">
       <span class="status-dot"></span><span class="hide-sm">${lab}</span>
     </span>
   </div>
- </div></div></header>`
+ </div></div></header>`;
 }
 
 function render(){
@@ -117,39 +117,39 @@ function viewSelect(){
 
  const roles = {
   kabadi: {
-   tag: 'FIRST-MILE COLLECTOR',
-   title: 'Kabadiwala (Street Collector)',
+   tag: t('role.kabadi.tag'),
+   title: t('role.kabadi.title'),
    icon: 'truck',
-   desc: 'Get transparent CPCB floor rates (+38% vs middlemen), instant UPI payout confirmation, and QR digital manifests.',
-   nameLabel: 'Your Full Name',
-   namePlaceholder: 'e.g. Ramesh Patil or Sunita Kamble',
+   desc: t('role.kabadi.desc'),
+   nameLabel: t('auth.name_col'),
+   namePlaceholder: t('auth.name_col_ph'),
    demo: DEMO_PROFILES.kabadi
   },
   shop: {
-   tag: 'REPAIR ENTERPRISE',
-   title: 'Electronics Repair Shop Owner',
+   tag: t('role.shop.tag'),
+   title: t('role.shop.title'),
    icon: 'wrench',
-   desc: 'Monetize circuit boards & component scrap, book doorstep tempo pickups, and display your verified Green Shop Certificate.',
-   nameLabel: 'Shop / Business Name',
-   namePlaceholder: 'e.g. Lamington Mobile Care',
+   desc: t('role.shop.desc'),
+   nameLabel: t('auth.name_shop'),
+   namePlaceholder: t('auth.name_shop_ph'),
    demo: DEMO_PROFILES.shop
   },
   recdesk: {
-   tag: 'RECYCLING FACILITY',
-   title: 'MPCB Recycler Weigh Station Desk',
+   tag: t('role.recycler.tag'),
+   title: t('role.recycler.title'),
    icon: 'truck',
-   desc: 'Operator terminal to weigh incoming tempo handovers, detect +/-10% weight anomalies, and trigger instant UPI payouts.',
-   nameLabel: 'Operator Name & Station',
-   namePlaceholder: 'e.g. Eco-Recycling Desk (Vasai)',
+   desc: t('role.recycler.desc'),
+   nameLabel: t('auth.name_rec'),
+   namePlaceholder: t('auth.name_rec_ph'),
    demo: DEMO_PROFILES.recdesk
   },
   compliance: {
-   tag: 'BRAND PRODUCER (EPR)',
-   title: 'Brand EPR Compliance Officer',
+   tag: t('role.compliance.tag'),
+   title: t('role.compliance.title'),
    icon: 'building',
-   desc: 'Monitor company-wide CPCB 70% annual targets, audit verified recycler manifests, and generate 1-click CPCB portal PDF filings.',
-   nameLabel: 'Brand / Corporate Entity',
-   namePlaceholder: 'e.g. Samsung India Electronics Pvt Ltd',
+   desc: t('role.compliance.desc'),
+   nameLabel: t('auth.name_comp'),
+   namePlaceholder: t('auth.name_comp_ph'),
    demo: DEMO_PROFILES.compliance
   }
  };
@@ -158,31 +158,31 @@ function viewSelect(){
 
  return col(`<div class="page landing-portal">
   <div class="landing-hero">
-   <span class="badge">ZOMATO FOR INDIA'S E-WASTE</span>
-   <h1>Project Akrit</h1>
-   <p>A closed-loop digital manifest & instant payout network connecting informal collectors and repair shops to authorized recyclers.</p>
+   <span class="badge">${t('landing.badge')}</span>
+   <h1>${t('landing.title')}</h1>
+   <p>${t('landing.sub')}</p>
   </div>
 
-  <div class="eyebrow" style="text-align:center;margin-bottom:10px">STEP 1: SELECT YOUR ROLE</div>
+  <div class="eyebrow" style="text-align:center;margin-bottom:10px">${t('landing.step1')}</div>
   <div class="role-tabs">
    <button type="button" class="role-tab-btn ${sel==='kabadi'?'active':''}" data-act="sel-role" data-v="kabadi">
-     ${ic('truck')}<span>Collector</span>
+     ${ic('truck')}<span>${t('role.collector')}</span>
    </button>
    <button type="button" class="role-tab-btn ${sel==='shop'?'active':''}" data-act="sel-role" data-v="shop">
-     ${ic('wrench')}<span>Repair Shop</span>
+     ${ic('wrench')}<span>${t('role.shop')}</span>
    </button>
    <button type="button" class="role-tab-btn ${sel==='recdesk'?'active':''}" data-act="sel-role" data-v="recdesk">
-     ${ic('truck')}<span>Recycler Desk</span>
+     ${ic('truck')}<span>${t('role.recycler')}</span>
    </button>
    <button type="button" class="role-tab-btn ${sel==='compliance'?'active':''}" data-act="sel-role" data-v="compliance">
-     ${ic('building')}<span>Brand EPR</span>
+     ${ic('building')}<span>${t('role.compliance')}</span>
    </button>
   </div>
 
   <div class="auth-box">
    <div class="row sp" style="margin-bottom:6px">
      <span class="eyebrow">${r.tag}</span>
-     <span class="chip ok">${ic('check')}Active Role</span>
+     <span class="chip ok">${ic('check')}${t('role.active')}</span>
    </div>
    <h2 style="font-size:1.25rem;margin-bottom:4px">${r.title}</h2>
    <p class="muted" style="font-size:0.86rem;line-height:1.45;margin-bottom:16px">${r.desc}</p>
@@ -195,7 +195,7 @@ function viewSelect(){
 
     ${sel !== 'compliance' ? `
       <div class="field">
-        <label for="f-phone">Mobile Number (+91)</label>
+        <label for="f-phone">${t('auth.phone')}</label>
         <div class="row">
           <span class="chip mute" style="min-height:48px;padding:0 12px;font-size:1rem">+91</span>
           <input id="f-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX" value="${esc(S.ui.authPhone||'')}" data-bind="ui.authPhone" required>
@@ -203,13 +203,13 @@ function viewSelect(){
       </div>
     ` : `
       <div class="field">
-        <label for="f-email">Corporate Work Email</label>
+        <label for="f-email">${t('auth.email')}</label>
         <input id="f-email" type="email" placeholder="compliance.officer@brand.com" value="${esc(S.ui.authEmail||'')}" data-bind="ui.authEmail" required>
       </div>
     `}
 
     <div class="field">
-      <label for="f-zone">Operating Ward / Location</label>
+      <label for="f-zone">${t('auth.ward')}</label>
       <select id="f-zone" data-bind="ui.authZone">
         <option value="Dharavi" ${(S.ui.authZone==='Dharavi'||!S.ui.authZone)?'selected':''}>Dharavi, Mumbai</option>
         <option value="Kurla" ${S.ui.authZone==='Kurla'?'selected':''}>Kurla, Mumbai</option>
@@ -222,16 +222,16 @@ function viewSelect(){
     </div>
 
     <button type="button" class="btn btn-primary btn-block" style="min-height:50px;font-size:1.05rem;font-weight:700" data-act="auth-submit">
-      Create Profile & Enter Dashboard
+      ${t('auth.submit')}
     </button>
    </form>
 
    <div class="demo-divider">
-     <span>OR TEST WITH PRE-LOADED DEMO ACCOUNT</span>
+     <span>${t('auth.or_demo')}</span>
    </div>
 
    <button type="button" class="btn btn-ghost btn-block" style="border:1.5px dashed var(--line);min-height:46px;font-size:0.88rem" data-act="demo-login" data-v="${sel}">
-     ${ic('user')} Continue as Demo: <b>${esc(r.demo.name || r.demo.shopName || r.demo.company)}</b>
+     ${ic('user')} ${t('auth.demo_btn', { name: r.demo.name || r.demo.shopName || r.demo.company })}
    </button>
   </div>
  </div>`);
@@ -302,7 +302,7 @@ function kHome(){
  const tot=sum(td,val),conf=sum(td.filter(m=>m.status==='verified'),amountOf),wait=tot-conf,extra=tot*(1-MIDDLE),wk=ms.filter(m=>m.pickupAt>=Date.now()-7*DAY).length;
  return`<div class="stack" style="gap:16px">
   <div class="row wrap" style="gap:6px;font-size:.78rem;background:var(--surface);padding:8px 12px;border-radius:12px;border:1px solid var(--line);justify-content:space-between">
-    <span class="muted">Live CPCB Rates:</span><span>📱 Phone: <b>₹40/kg</b></span><span>💻 Laptop: <b>₹32/kg</b></span><span>⚡ Board: <b>₹85/kg</b></span>
+    <span class="muted">${t('rates.ticker')}</span><span>📱 ${catName('phone')}: <b>${inr(CAT.phone.rate)}/kg</b></span><span>💻 ${catName('laptop')}: <b>${inr(CAT.laptop.rate)}/kg</b></span><span>⚡ ${catName('board')}: <b>${inr(CAT.board.rate)}/kg</b></span>
   </div>
   <button type="button" class="cta-big" data-act="log">${ic('camera')}<b>${t('logcta')}</b><span>${t('logsub')}</span></button>
   <div class="stats"><div class="card stat big"><div class="v" id="todayv">${inr(tot)}</div><div class="l">${t('today')}</div>${wait>0?`<div class="l" style="margin-top:6px">${inr(conf)} ${t('confirmed')} · ${inr(wait)} ${t('waiting')}</div>`:''}</div><div class="card stat"><div class="v">${wk}</div><div class="l">${t('week')}</div></div></div>
