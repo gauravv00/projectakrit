@@ -135,24 +135,46 @@ function viewRecycler(){
    <div class="grow"><div class="mono" style="font-weight:700">${m.id}</div><div>${CAT[m.cat].en} · ${genLabel(m)}</div><div class="muted" style="font-size:.85rem">${m.zone} · picked up ${fmtDT(m.pickupAt)}</div></div>
   </div><hr><div class="row sp"><span class="muted">${t('rec.logged_by')}</span><b class="num">${nf(m.wl)} kg</b></div></div>
 
-  <div class="card" style="margin-top:12px">
-   <div class="scale-console" style="margin-bottom:16px">
-    <div class="brand">⚖️ ${t('rec.scale_title')}</div>
-    <div class="readout"><output id="rdkg" aria-live="polite">${nf(d.kg)}</output><span class="unit">KG</span></div>
-    <div class="tolerance-pill ${tolClass}">
-      ${ic(pct<=10?'check':'alert')} ${tolText} (${dl>=0?'+':''}${nf(dl)} kg, ${pct.toFixed(1)}%)
+    <div class="scale-terminal" style="margin-top:14px">
+    <div class="scale-terminal-head">
+      <span>DIGITAL LOAD CELL INDICATOR</span>
+      <span>SN: ESSAE-DX-49102 · CALIBRATED TO 31-DEC-2026</span>
     </div>
-   </div>
 
-   <div class="row" style="justify-content:center;gap:8px;margin-bottom:14px">
-    <button type="button" class="btn btn-ghost" style="min-width:54px" data-hold="-1" data-for="rd">−1 kg</button>
-    <button type="button" class="btn btn-ghost" style="min-width:54px" data-hold="-0.1" data-for="rd">−0.1</button>
-    <button type="button" class="btn btn-ghost" style="min-width:54px" data-hold="0.1" data-for="rd">+0.1</button>
-    <button type="button" class="btn btn-ghost" style="min-width:54px" data-hold="1" data-for="rd">+1 kg</button>
-   </div>
+    <div class="scale-display">
+      <output id="rdkg" aria-live="polite">${nf(d.kg)}</output>
+      <span class="unit">KG NET</span>
+    </div>
 
-   ${d.flag?`<div class="field"><span class="lbl">${t('rec.reason_lbl')}</span><div class="seg" role="radiogroup">${['Weight differs by >10%','Photo does not match','Wrong category','Damaged / Non-recyclable'].map(x=>`<button type="button" role="radio" aria-checked="${d.reason===x}" data-act="rd-reason" data-v="${x}">${x}</button>`).join('')}</div></div><div class="row wrap"><button type="button" class="btn btn-primary grow" style="background:var(--bad)" data-act="rd-flag-ok">${ic('x')}${t('rec.flag_handover')}</button><button type="button" class="btn btn-ghost" data-act="rd-flag">${t('cancel')}</button></div>`
-   :`<div class="row wrap"><button type="button" class="btn btn-primary grow" style="background:var(--ok-strong);min-height:54px;font-size:1.1rem" data-act="rd-ok">${ic('check')}${t('rec.confirm_payout')}</button><button type="button" class="btn btn-ghost" data-act="rd-flag">${ic('alert')}${t('rec.flag_btn')}</button></div>`}
+    <div class="scale-metrology-grid">
+      <div>
+        <small>Scale Gross</small>
+        <b>${nf(d.kg + 1.2)} kg</b>
+      </div>
+      <div>
+        <small>Tare (Crate)</small>
+        <b>1.2 kg</b>
+      </div>
+      <div>
+        <small>Generator Logged</small>
+        <b>${nf(m.wl)} kg</b>
+      </div>
+    </div>
+
+    <div class="tolerance-notice ${tolClass==='ok'?'ok':'bad'}">
+      ${ic(pct<=10?'check':'alert')}
+      <span>${pct<=10 ? 'Within 10% statutory limit (CPCB EPR credit eligible)' : `Discrepancy: ${pct.toFixed(1)}% variance exceeds 10% statutory limit`} (${dl>=0?'+':''}${nf(dl)} kg)</span>
+    </div>
+
+    <div class="row" style="justify-content:center;gap:6px;margin-bottom:14px">
+      <button type="button" class="btn btn-ghost btn-sm" style="min-width:54px" data-hold="-1" data-for="rd">−1 kg</button>
+      <button type="button" class="btn btn-ghost btn-sm" style="min-width:54px" data-hold="-0.1" data-for="rd">−0.1</button>
+      <button type="button" class="btn btn-ghost btn-sm" style="min-width:54px" data-hold="0.1" data-for="rd">+0.1</button>
+      <button type="button" class="btn btn-ghost btn-sm" style="min-width:54px" data-hold="1" data-for="rd">+1 kg</button>
+    </div>
+
+    ${d.flag?`<div class="field"><label class="lbl">Statutory discrepancy reason</label><div class="seg" role="radiogroup">${['D1: Moisture / foreign debris','D2: Schedule category mismatch','D3: Non-electronic solid scrap','D4: Ruptured battery casing'].map(x=>`<button type="button" role="radio" aria-checked="${d.reason===x}" data-act="rd-reason" data-v="${x}">${x}</button>`).join('')}</div></div><div class="row wrap"><button type="button" class="btn btn-primary grow" style="background:var(--bad)" data-act="rd-flag-ok">${ic('x')}Flag handover notice</button><button type="button" class="btn btn-ghost" data-act="rd-flag">${t('cancel')}</button></div>`
+    :`<div class="row wrap"><button type="button" class="btn btn-primary grow" style="min-height:46px;font-size:0.95rem;font-weight:600" data-act="rd-ok">${ic('check')}Confirm scale net weight & settle UPI</button><button type="button" class="btn btn-ghost" data-act="rd-flag">${ic('alert')}Flag discrepancy</button></div>`}
   </div>
   <p class="muted" style="font-size:.82rem;margin-top:10px">${esc(r.name)} · ${r.lic}</p>`;
  }
