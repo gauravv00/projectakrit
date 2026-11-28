@@ -128,7 +128,7 @@ function viewRecycler(){
   const r=REC[m.rid];
   const dl=d.kg-m.wl, pct=Math.abs(dl)/m.wl*100;
   const tolClass = pct<=10 ? 'ok' : pct<=15 ? 'warn' : 'bad';
-  const tolText = pct<=10 ? ('✓ ' + t('rec.within_tol')) : ('⚠️ ' + t('rec.exceed_tol'));
+  const tolText = (pct<=10 ? ic('check') : ic('alert')) + ' ' + (pct<=10 ? t('rec.within_tol') : t('rec.exceed_tol'));
 
   b=`<button type="button" class="btn btn-ghost btn-sm" style="margin-bottom:12px" data-act="rd-back">${ic('back')}${t('back')}</button>
   <div class="card"><div class="row" style="align-items:flex-start">${photoOrIcon(m,'thumb')}

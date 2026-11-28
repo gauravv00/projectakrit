@@ -211,28 +211,28 @@ function viewSelect(){
  const roles = {
   kabadi: {
    title: 'Street Collector (Kabadiwala)',
-   sub: 'First-mile scrap collection',
+   sub: 'First-mile electronic scrap aggregation & doorstep intake',
    nameLabel: 'Full name',
    namePlaceholder: 'Ramesh Patil',
    demo: DEMO_PROFILES.kabadi
   },
   shop: {
    title: 'Electronic Repair Shop',
-   sub: 'Component & PCB turnover',
+   sub: 'Component scrap, logic board harvest & doorstep tempo dispatch',
    nameLabel: 'Shop or business name',
    namePlaceholder: 'Lamington Mobile Care',
    demo: DEMO_PROFILES.shop
   },
   recdesk: {
    title: 'Recycler Weigh Station Desk',
-   sub: 'Scale weighing & settlement',
-   nameLabel: 'Operator name and station',
+   sub: 'Digital load-cell scale intake, tare reconciliation & instant UPI payout',
+   nameLabel: 'Operator name and weigh station',
    namePlaceholder: 'Eco-Recycling Desk (Vasai)',
    demo: DEMO_PROFILES.recdesk
   },
   compliance: {
-   title: 'Brand EPR Compliance',
-   sub: '70% statutory quota ledger',
+   title: 'Brand EPR Compliance Desk',
+   sub: 'CPCB 70% statutory quota fulfillment, verified manifest audit & portal export',
    nameLabel: 'Brand corporate entity',
    namePlaceholder: 'Samsung India Electronics Pvt Ltd',
    demo: DEMO_PROFILES.compliance
@@ -241,83 +241,132 @@ function viewSelect(){
 
  const r = roles[sel];
 
- return col(`<div class="page">
-  <div class="portal-header">
-   <h1>Project Akrit</h1>
-   <p>Statutory digital manifest & verified settlement network for electronic waste under CPCB E-Waste (Management) Rules, 2022.</p>
-  </div>
-
-  <div class="role-nav" role="tablist">
-   <button type="button" class="role-nav-btn ${sel==='kabadi'?'active':''}" data-act="sel-role" data-v="kabadi">
-     ${ic('truck')}<span>Collector</span>
-   </button>
-   <button type="button" class="role-nav-btn ${sel==='shop'?'active':''}" data-act="sel-role" data-v="shop">
-     ${ic('wrench')}<span>Repair Shop</span>
-   </button>
-   <button type="button" class="role-nav-btn ${sel==='recdesk'?'active':''}" data-act="sel-role" data-v="recdesk">
-     ${ic('truck')}<span>Recycler Desk</span>
-   </button>
-   <button type="button" class="role-nav-btn ${sel==='compliance'?'active':''}" data-act="sel-role" data-v="compliance">
-     ${ic('building')}<span>Brand EPR</span>
-   </button>
-  </div>
-
-  <div class="auth-panel">
-   <div class="auth-panel-head">
-    <h2>${r.title}</h2>
-    <p>${r.sub}</p>
-   </div>
-
-   <form id="auth-form" class="stack" style="gap:14px" onsubmit="event.preventDefault()">
-    <div class="field">
-      <label for="f-name">${r.nameLabel}</label>
-      <input id="f-name" type="text" placeholder="${r.namePlaceholder}" value="${esc(S.ui.authName||'')}" data-bind="ui.authName" required>
+ return col(`<div class="hero-split">
+  <!-- Left Column: Technical Statement & Regulatory Context -->
+  <div class="hero-statement">
+    <div class="row" style="gap:8px">
+      <span class="badge-tag ok">Rule 19 CPCB Form-6 Audit Infrastructure</span>
+      <span class="badge-tag">E-Waste Rules 2022</span>
     </div>
 
-    ${sel !== 'compliance' ? `
-      <div class="field">
-        <label for="f-phone">Mobile number (+91)</label>
-        <div class="row" style="gap:6px">
-          <span class="chip mute" style="height:42px;padding:0 12px;font-size:0.9rem;border-radius:6px">+91</span>
-          <input id="f-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX" value="${esc(S.ui.authPhone||'')}" data-bind="ui.authPhone" required>
+    <h1 class="hero-headline">Verifiable E-Waste Chain of Custody & Statutory Settlement</h1>
+
+    <p class="hero-subtext">
+      Statutory digital manifest verification connecting first-mile informal collectors and electronic repair shops directly to MPCB-authorized recycling facilities. Eliminates ghost recycling risks through dual-witness load-cell metrology and tamper-evident SHA-256 audit chaining.
+    </p>
+
+    <div class="hero-bento">
+      <div class="hero-bento-card">
+        <span class="label">Statutory Floor Rates</span>
+        <b class="value">₹22 – ₹85<span class="unit">/kg</span></b>
+        <span class="desc">Rule 19(4) Schedule I minimum floor (ITEW15, ITEW2, ITEW17)</span>
+      </div>
+
+      <div class="hero-bento-card">
+        <span class="label">Audit Integrity</span>
+        <b class="value">SHA-256</b>
+        <span class="desc">Cryptographically chained manifests with NPCI UTR settlement</span>
+      </div>
+
+      <div class="hero-bento-card full">
+        <div class="row sp">
+          <span class="label">MPCB Authorized Recycler Grid</span>
+          <span class="badge-tag ok">4 Facilities Online</span>
+        </div>
+        <div class="facility-chips">
+          <span>Ecoreco (Vasai · 7,200 MT)</span>
+          <span>Recyclekaro (Wada · R2 Certified)</span>
+          <span>Justdispose (Vasai · 1,200 MT)</span>
+          <span>E-Incarnation (Tarapur · 950 MT)</span>
         </div>
       </div>
-    ` : `
-      <div class="field">
-        <label for="f-email">Corporate work email</label>
-        <input id="f-email" type="email" placeholder="compliance.officer@brand.com" value="${esc(S.ui.authEmail||'')}" data-bind="ui.authEmail" required>
-      </div>
-    `}
-
-    <div class="field">
-      <label for="f-zone">Operating ward</label>
-      <select id="f-zone" data-bind="ui.authZone">
-        <option value="Dharavi" ${(S.ui.authZone==='Dharavi'||!S.ui.authZone)?'selected':''}>Dharavi, Mumbai</option>
-        <option value="Kurla" ${S.ui.authZone==='Kurla'?'selected':''}>Kurla, Mumbai</option>
-        <option value="Grant Road" ${S.ui.authZone==='Grant Road'?'selected':''}>Grant Road / Lamington Rd</option>
-        <option value="Andheri" ${S.ui.authZone==='Andheri'?'selected':''}>Andheri East / West</option>
-        <option value="Navi Mumbai" ${S.ui.authZone==='Navi Mumbai'?'selected':''}>Navi Mumbai / Turbhe</option>
-        <option value="Thane" ${S.ui.authZone==='Thane'?'selected':''}>Thane</option>
-        <option value="Vasai" ${S.ui.authZone==='Vasai'?'selected':''}>Vasai / Palghar</option>
-      </select>
     </div>
-
-    <button type="button" class="btn btn-primary btn-block" style="height:44px;font-size:0.95rem;font-weight:600;margin-top:6px" data-act="auth-submit">
-      Continue to workspace
-    </button>
-   </form>
-
-   <div class="test-profiles-bar">
-     <span class="test-profiles-label">Quick test profiles:</span>
-     <div class="test-profiles-links">
-       <button type="button" class="link-pill" data-act="demo-login" data-v="kabadi">Collector: Sunita Kamble</button>
-       <button type="button" class="link-pill" data-act="demo-login" data-v="shop">Shop: Lamington Care</button>
-       <button type="button" class="link-pill" data-act="demo-login" data-v="recdesk">Recycler Station (Vasai)</button>
-       <button type="button" class="link-pill" data-act="demo-login" data-v="compliance">Brand: Samsung India</button>
-     </div>
-   </div>
   </div>
- </div>`);
+
+  <!-- Right Column: Operator Terminal Access -->
+  <div class="hero-terminal">
+    <div class="terminal-box">
+      <div class="terminal-head">
+        <div class="row sp">
+          <b>Operator Terminal Access</b>
+          <span class="mono" style="font-size:0.75rem;color:var(--muted)">SYS-ID: AKRIT-2026</span>
+        </div>
+        <p class="muted" style="font-size:0.82rem;margin-top:2px">Select operational persona to enter verified workspace</p>
+      </div>
+
+      <div class="role-nav" role="tablist">
+        <button type="button" class="role-nav-btn ${sel==='kabadi'?'active':''}" data-act="sel-role" data-v="kabadi">
+          ${ic('truck')}<span>Collector</span>
+        </button>
+        <button type="button" class="role-nav-btn ${sel==='shop'?'active':''}" data-act="sel-role" data-v="shop">
+          ${ic('wrench')}<span>Repair Shop</span>
+        </button>
+        <button type="button" class="role-nav-btn ${sel==='recdesk'?'active':''}" data-act="sel-role" data-v="recdesk">
+          ${ic('truck')}<span>Recycler Desk</span>
+        </button>
+        <button type="button" class="role-nav-btn ${sel==='compliance'?'active':''}" data-act="sel-role" data-v="compliance">
+          ${ic('building')}<span>Brand EPR</span>
+        </button>
+      </div>
+
+      <div class="auth-panel">
+        <div class="auth-panel-head" style="margin-bottom:14px">
+          <h2 style="font-size:1.1rem">${r.title}</h2>
+          <p class="muted" style="font-size:0.82rem">${r.sub}</p>
+        </div>
+
+        <form id="auth-form" class="stack" style="gap:14px" onsubmit="event.preventDefault()">
+          <div class="field">
+            <label for="f-name">${r.nameLabel}</label>
+            <input id="f-name" type="text" placeholder="${r.namePlaceholder}" value="${esc(S.ui.authName||'')}" data-bind="ui.authName" required>
+          </div>
+
+          ${sel !== 'compliance' ? `
+            <div class="field">
+              <label for="f-phone">Mobile number (+91)</label>
+              <div class="row" style="gap:6px">
+                <span class="chip mute" style="height:42px;padding:0 12px;font-size:0.9rem;border-radius:4px">+91</span>
+                <input id="f-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX" value="${esc(S.ui.authPhone||'')}" data-bind="ui.authPhone" required>
+              </div>
+            </div>
+          ` : `
+            <div class="field">
+              <label for="f-email">Corporate work email</label>
+              <input id="f-email" type="email" placeholder="compliance.officer@brand.com" value="${esc(S.ui.authEmail||'')}" data-bind="ui.authEmail" required>
+            </div>
+          `}
+
+          <div class="field">
+            <label for="f-zone">Operating ward</label>
+            <select id="f-zone" data-bind="ui.authZone">
+              <option value="Dharavi" ${(S.ui.authZone==='Dharavi'||!S.ui.authZone)?'selected':''}>Dharavi, Mumbai</option>
+              <option value="Kurla" ${S.ui.authZone==='Kurla'?'selected':''}>Kurla, Mumbai</option>
+              <option value="Grant Road" ${S.ui.authZone==='Grant Road'?'selected':''}>Grant Road / Lamington Rd</option>
+              <option value="Andheri" ${S.ui.authZone==='Andheri'?'selected':''}>Andheri East / West</option>
+              <option value="Navi Mumbai" ${S.ui.authZone==='Navi Mumbai'?'selected':''}>Navi Mumbai / Turbhe</option>
+              <option value="Thane" ${S.ui.authZone==='Thane'?'selected':''}>Thane</option>
+              <option value="Vasai" ${S.ui.authZone==='Vasai'?'selected':''}>Vasai / Palghar</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" style="height:42px;font-size:0.9rem;font-weight:600;margin-top:6px;border-radius:4px" data-act="auth-submit">
+            Enter Workspace →
+          </button>
+        </form>
+
+        <div class="test-profiles-bar">
+          <span class="test-profiles-label">Quick test profiles:</span>
+          <div class="test-profiles-links">
+            <button type="button" class="link-pill" data-act="demo-login" data-v="kabadi">Collector: Sunita Kamble</button>
+            <button type="button" class="link-pill" data-act="demo-login" data-v="shop">Shop: Lamington Care</button>
+            <button type="button" class="link-pill" data-act="demo-login" data-v="recdesk">Recycler Station (Vasai)</button>
+            <button type="button" class="link-pill" data-act="demo-login" data-v="compliance">Brand: Samsung India</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ </div>`, 'wide');
 }
 
 const OB={kabadi:['phone','otp','photo'],shop:['phone','otp','shop'],compliance:['email','company','verify']};
@@ -388,27 +437,98 @@ function kHome(){
  const ms=mine(),t0=sod(Date.now()),td=ms.filter(m=>m.pickupAt>=t0&&m.status!=='flagged');
  const val=m=>m.status==='verified'?amountOf(m):amountExp(m);
  const tot=sum(td,val),conf=sum(td.filter(m=>m.status==='verified'),amountOf),wait=tot-conf,extra=tot*(1-MIDDLE),wk=ms.filter(m=>m.pickupAt>=Date.now()-7*DAY).length;
- return`<div class="stack" style="gap:16px">
-  <div class="row wrap" style="gap:6px;font-size:.78rem;background:var(--surface);padding:8px 12px;border-radius:12px;border:1px solid var(--line);justify-content:space-between">
-    <span class="muted">${t('rates.ticker')}</span><span>📱 ${catName('phone')}: <b>${inr(CAT.phone.rate)}/kg</b></span><span>💻 ${catName('laptop')}: <b>${inr(CAT.laptop.rate)}/kg</b></span><span>⚡ ${catName('board')}: <b>${inr(CAT.board.rate)}/kg</b></span>
-  </div>
-  <div class="card" style="padding:16px;display:flex;align-items:center;gap:14px;background:var(--surface)">
-    <div style="width:44px;height:44px;border-radius:8px;background:var(--primary-soft);color:var(--primary-ink);display:grid;place-items:center;flex:none">
-      ${ic('camera')}
+
+ return`<div class="bento-grid">
+  <!-- Bento 1 (Span 2): Live Intake Action Card -->
+  <div class="bento-card bento-span-2 action-banner">
+    <div class="row sp wrap" style="gap:14px">
+      <div class="row" style="gap:12px">
+        <div class="action-icon-box">
+          ${ic('camera')}
+        </div>
+        <div>
+          <b class="action-title">${t('logcta')}</b>
+          <span class="muted action-sub">${t('logsub')} · CPCB Schedule I Category Verification</span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" data-act="log" style="height:38px;padding:0 16px;border-radius:4px;font-weight:600">
+        ${ic('plus')}Log intake
+      </button>
     </div>
-    <div style="flex:1">
-      <b style="font-size:1.05rem;display:block">${t('logcta')}</b>
-      <span class="muted" style="font-size:0.85rem">${t('logsub')}</span>
-    </div>
-    <button type="button" class="btn btn-primary btn-sm" data-act="log" style="flex:none;height:38px;padding:0 14px">
-      ${ic('plus')}Log intake
-    </button>
   </div>
-  <div class="stats"><div class="card stat big"><div class="v" id="todayv">${inr(tot)}</div><div class="l">${t('today')}</div>${wait>0?`<div class="l" style="margin-top:6px">${inr(conf)} ${t('confirmed')} · ${inr(wait)} ${t('waiting')}</div>`:''}</div><div class="card stat"><div class="v">${wk}</div><div class="l">${t('week')}</div></div></div>
-  <div class="card motiv"><div class="row sp"><span class="eyebrow">${t('extra')}</span><span class="chip ok">+₹${Math.round(extra)} extra</span></div><div class="extra" style="font-size:1.35rem">${t('extra')}: ${inr(extra)}</div>
-   <div class="track" role="img" aria-label="${t('middle')} ${inr(tot*MIDDLE)}. ${t('youget')} ${inr(tot)}."><span class="a" style="width:${tot?MIDDLE*100:100}%"></span><span class="b" style="width:${tot?(1-MIDDLE)*100:0}%"></span></div>
-   <div class="legend"><span>${t('middle')}: ${inr(tot*MIDDLE)}</span><span>${t('youget')}: ${inr(tot)}</span></div></div>
-  ${ms.length?'':`<div class="card flat empty"><h3>${t('none_coll')}</h3><p class="muted">${t('none_sub')}</p><button type="button" class="link" data-act="sample-load">${t('sample_load')}</button></div>`}
+
+  <!-- Bento 2 (Span 2): Statutory Floor Rates Ticker with SVG Icons -->
+  <div class="bento-card bento-span-2 ticker-bar">
+    <div class="ticker-label">
+      <span class="badge-tag ok">CPCB Floor</span>
+      <span class="muted" style="font-size:0.75rem">Rule 19 Minimums</span>
+    </div>
+    <div class="ticker-items">
+      <div class="ticker-item">
+        <span class="ticker-icon">${cic('phone')}</span>
+        <span class="ticker-cat">${catName('phone')}</span>
+        <b class="ticker-rate">${inr(CAT.phone.rate)}/kg</b>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-icon">${cic('laptop')}</span>
+        <span class="ticker-cat">${catName('laptop')}</span>
+        <b class="ticker-rate">${inr(CAT.laptop.rate)}/kg</b>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-icon">${cic('board')}</span>
+        <span class="ticker-cat">${catName('board')}</span>
+        <b class="ticker-rate">${inr(CAT.board.rate)}/kg</b>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-icon">${cic('wire')}</span>
+        <span class="ticker-cat">${catName('wire')}</span>
+        <b class="ticker-rate">${inr(CAT.wire.rate)}/kg</b>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-icon">${cic('battery')}</span>
+        <span class="ticker-cat">${catName('battery')}</span>
+        <b class="ticker-rate">${inr(CAT.battery.rate)}/kg</b>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bento 3 (Span 1): Today's Intake Settlement Value -->
+  <div class="bento-card bento-span-1">
+    <div class="bento-metric-head">
+      <span class="eyebrow">${t('today')}</span>
+      <span class="badge-tag ok">Settlement</span>
+    </div>
+    <div class="bento-metric-value" id="todayv">${inr(tot)}</div>
+    <div class="bento-metric-sub">
+      ${wait > 0 ? `<span>${inr(conf)} confirmed · ${inr(wait)} awaiting recycler scale</span>` : `<span>All dispatches verified by recycler</span>`}
+    </div>
+  </div>
+
+  <!-- Bento 4 (Span 1): 7-Day Dispatch & Statutory Margin -->
+  <div class="bento-card bento-span-1">
+    <div class="bento-metric-head">
+      <span class="eyebrow">${t('week')}</span>
+      <span class="badge-tag ok">+₹${Math.round(extra)} vs Middlemen</span>
+    </div>
+    <div class="bento-metric-value">${wk} <span style="font-size:1rem;font-weight:500;color:var(--muted)">Dispatches</span></div>
+    <div class="bento-metric-sub">
+      <span>${inr(extra)} direct statutory premium earned over unorganized rates</span>
+    </div>
+  </div>
+
+  <!-- Bento 5 (Span 2): Recent Form-6 Manifest Audits -->
+  <div class="bento-card bento-span-2">
+    <div class="row sp" style="margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)">
+      <b style="font-size:0.95rem">Recent Form-6 Manifest Audits</b>
+      <button type="button" class="btn btn-ghost btn-sm" data-act="tab-coll" style="font-size:0.8rem">View All (${ms.length})</button>
+    </div>
+    ${ms.length ? `<div class="stack" style="gap:8px">${ms.slice(0, 3).map(mItem).join('')}</div>` : `
+      <div style="text-align:center;padding:24px 16px">
+        <p class="muted" style="font-size:0.875rem">${t('none_coll')}</p>
+        <button type="button" class="btn btn-ghost btn-sm" style="margin-top:8px" data-act="sample-load">${t('sample_load')}</button>
+      </div>
+    `}
+  </div>
  </div>`}
 
 function mItem(m){
@@ -497,7 +617,7 @@ function viewShop(){
   <button type="button" class="card lift row" style="text-align:left;background:var(--primary-soft);border-color:var(--primary-ink);min-height:84px;width:100%" data-act="pu-open"><span style="width:52px;height:52px;border-radius:14px;background:var(--primary);color:#fff;display:grid;place-items:center;flex:none">${ic('truck').replace('class="i "','class="i" style="width:28px;height:28px"')}</span><span class="grow"><b style="font:800 1.15rem var(--font-head)">${t('sched')}</b><br><span class="muted">${t('sched_sub')}</span></span>${ic('back').replace('class="i "','class="i" style="transform:rotate(180deg)"')}</button>
   ${pks.map(pickCard).join('')}</div>`}
  else if(tab==='hist')b=shopHist();else b=shopBadge();
- return offBanner()+col(`<main class="page">${banner}${b}</main>`)+bottomNav([['home',t('home'),'home'],['hist',t('hist'),'list'],['badge',t('badge'),'award']],tab)+fab()}
+ return offBanner()+col(`<main class="page">${banner}${b}</main>`)+bottomNav([['home',t('home'),'home'],['hist',t('hist'),'list'],['badge',t('badge'),'award']],tab)}
 
 function histRows(){
  const f=S.ui.hf||(S.ui.hf={cat:'',rid:'',from:'',to:''});
@@ -595,59 +715,47 @@ function supportSheet(){
  return`<div class="overlay dim" data-act="sheet-close" role="dialog" aria-modal="true" aria-label="${t('call')}"><div class="sheet" data-stop><h2 class="h1" data-first tabindex="-1" style="margin-bottom:6px">${t('call')}</h2><p class="muted" style="margin-bottom:14px">A person will pick up. Demo number below.</p><div class="mono" style="font-size:1.7rem;font-weight:700;margin-bottom:16px">${SUPPORT_NO}</div><div class="stack"><a class="btn btn-primary btn-block" href="tel:${SUPPORT_NO.replace(/\s/g,'')}">${ic('call')}${t('call')}</a><button type="button" class="btn btn-ghost btn-block" data-act="copy-no">${ic('copy')}Copy number</button><button type="button" class="btn btn-ghost btn-block" data-act="sheet-close">${t('cancel')}</button></div></div></div>`}
 function aboutModal(){
  if(!S.ui.about)return'';
- return`<div class="overlay dim center" data-act="about-close" role="dialog" aria-modal="true" aria-label="Project Akrit Vision & Model">
-  <div class="modal" data-stop style="max-width:680px">
-   <div class="row sp" style="margin-bottom:14px">
-    <div class="row"><span style="width:36px;height:36px;border-radius:10px;background:var(--primary);color:#fff;display:grid;place-items:center">${ic('mark')}</span>
-     <div><h2 class="h1" data-first tabindex="-1" style="font-size:1.35rem">Project Akrit</h2><span class="eyebrow" style="color:var(--primary-ink)">Zomato for India's E-Waste</span></div>
+ return`<div class="overlay dim center" data-act="about-close" role="dialog" aria-modal="true" aria-label="Project Akrit Regulatory Architecture">
+  <div class="modal" data-stop style="max-width:640px">
+   <div class="row sp" style="margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)">
+    <div class="row" style="gap:8px">
+      <span class="brand-icon">${ic('mark')}</span>
+      <div>
+        <h2 style="font-size:1.15rem">Project Akrit</h2>
+        <span class="mono muted" style="font-size:0.75rem">CPCB Form-6 Supply Chain Audit System</span>
+      </div>
     </div>
     <button type="button" class="btn btn-ghost btn-sm" data-act="about-close" aria-label="Close">${ic('x')}</button>
    </div>
-   <div class="stack" style="gap:14px;font-size:.92rem;line-height:1.55">
-    <div class="card flat" style="background:var(--primary-soft);border-left:4px solid var(--primary)">
-     <p><b>The Core Idea:</b> Think of Akrit like Zomato, but for e-waste. Akrit does not own recycling plants or trucks. It owns the <b>digital manifest</b>, the <b>verified supply chain</b>, and the <b>connection</b> between the informal waste generators and authorized recyclers.</p>
+
+   <div class="stack" style="gap:14px;font-size:0.875rem;line-height:1.55">
+    <div class="card flat" style="background:var(--surface2);border-left:3px solid var(--primary);padding:12px">
+     <p><b>Statutory Mandate:</b> Under Rule 19 of the E-Waste (Management) Rules, 2022, every movement of electronic waste from generator to recycling facility requires a verifiable digital Form-6 manifest, dual load-cell weight reconciliation, and transparent traceability.</p>
     </div>
+
     <div>
-     <h3 style="font-size:1rem;margin-bottom:6px;display:flex;align-items:center;gap:6px">${ic('shield')}The Problem & Regulatory Tailwinds</h3>
+     <h3 style="font-size:0.95rem;margin-bottom:6px;display:flex;align-items:center;gap:6px">${ic('shield')}Regulatory Framework & Target Ledger</h3>
      <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px" class="muted">
-      <li><b>1.75 Million MT:</b> India is world's 3rd largest e-waste generator. Maharashtra & Mumbai generate the most.</li>
-      <li><b>Over 90% Informal:</b> Handled by kabadiwalas using hazardous, toxic methods without receipts or safety gear.</li>
-      <li><b>CPCB 70% Target:</b> E-Waste Rules 2022 mandate brands (Samsung, Apple) recycle 70% of sales through CPCB recyclers (floor: ₹22/kg).</li>
+      <li><b>1.75 Million MT:</b> India is the world's 3rd largest e-waste generator. Maharashtra & Mumbai generate the largest fraction.</li>
+      <li><b>CPCB 70% Annual EPR Target:</b> Electronic brands (Samsung, Apple, Dell) must fulfill certified recycling targets through state-authorized facilities.</li>
+      <li><b>Guaranteed Statutory Floor Rates:</b> CPCB rules mandate floor rates (₹22 to ₹85/kg) protecting primary collectors from predatory middleman discounting.</li>
      </ul>
     </div>
+
     <div>
-     <h3 style="font-size:1rem;margin-bottom:6px;display:flex;align-items:center;gap:6px">${ic('user')}Empowering the Informal Sector</h3>
-     <div class="grid2" style="grid-template-columns:1fr 1fr;gap:10px">
-      <div class="card flat" style="padding:10px;font-size:.85rem">
-       <b style="color:var(--text)">Kabadiwalas</b>
-       <p class="muted">Earn ~38% more than street middlemen rates, get instant UPI payments, and gain a formal digital identity.</p>
-      </div>
-      <div class="card flat" style="padding:10px;font-size:.85rem">
-       <b style="color:var(--text)">Repair Shops</b>
-       <p class="muted">Turn component turnover into certified recycling, gain customer trust with the <b>Green Shop</b> credential, and access doorstep pickup.</p>
-      </div>
-     </div>
-    </div>
-    <div>
-     <h3 style="font-size:1rem;margin-bottom:6px;display:flex;align-items:center;gap:6px">${ic('truck')}Confirmed MPCB Recycler Network</h3>
-     <p class="muted" style="font-size:.82rem;margin-bottom:6px">Authorized partners within 60-90 km of Mumbai (Vasai, Palghar, Kurla) to eliminate ghost plant risks:</p>
+     <h3 style="font-size:0.95rem;margin-bottom:6px;display:flex;align-items:center;gap:6px">${ic('truck')}Authorized MPCB Recycler Facilities</h3>
+     <p class="muted" style="font-size:0.8rem;margin-bottom:8px">Dedicated recycling station network within 60–90 km of Mumbai:</p>
      <div style="display:flex;flex-wrap:wrap;gap:6px">
-      <span class="chip ok">${ic('check')}Ecoreco (Vasai - 7,200 MT)</span>
-      <span class="chip ok">${ic('check')}Recyclekaro (Wada - R2 & ISO)</span>
-      <span class="chip ok">${ic('check')}Justdispose (Vasai - 1,200 MT)</span>
-      <span class="chip ok">${ic('check')}E-Incarnation (Tarapur - 950 MT)</span>
+      <span class="badge-tag ok">${ic('check')}Ecoreco (Vasai · 7,200 MT)</span>
+      <span class="badge-tag ok">${ic('check')}Recyclekaro (Wada · R2 & ISO)</span>
+      <span class="badge-tag ok">${ic('check')}Justdispose (Vasai · 1,200 MT)</span>
+      <span class="badge-tag ok">${ic('check')}E-Incarnation (Tarapur · 950 MT)</span>
      </div>
     </div>
-    <div class="card flat" style="background:var(--surface2)">
-     <h3 style="font-size:.9rem;margin-bottom:4px">UN Sustainable Development Goals (SDGs)</h3>
-     <div class="row wrap" style="gap:6px;font-size:.8rem">
-      <span class="chip info">SDG 8: Decent Work</span>
-      <span class="chip info">SDG 9: Industry & Innovation</span>
-      <span class="chip info">SDG 12: Responsible Consumption</span>
-     </div>
-    </div>
-    <div class="row wrap" style="justify-content:flex-end;margin-top:4px">
-     <button type="button" class="btn btn-primary btn-sm" data-act="about-close">Close Vision Brief</button>
+
+    <div class="row sp" style="margin-top:8px;padding-top:10px;border-top:1px solid var(--line)">
+      <span class="muted" style="font-size:0.75rem">Compliant with Central Pollution Control Board (CPCB)</span>
+      <button type="button" class="btn btn-primary btn-sm" data-act="about-close">Close Overview</button>
     </div>
    </div>
   </div>
