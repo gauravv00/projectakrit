@@ -18,6 +18,92 @@ const relDay=ts=>{const d=Math.round((sod(ts)-sod(Date.now()))/DAY);return d===0
 const dbLabel=()=>({live:[t('db.shared'),'dotlive'],local:[t('db.local'),'dotlive off'],readonly:[t('db.readonly'),'dotlive off'],error:[t('db.error'),'dotlive off'],connecting:[t('db.connecting'),'dotlive off']}[S.dbState]||['','dotlive off']);
 
 /* ================= unified app header ================= */
+
+/* ================= Universal Back & Navigation Stack ================= */
+function canGoBack(){
+ if(typeof S === 'undefined') return false;
+ return !!(
+   S.ui.manifest || S.ui.log || S.ui.pu || S.ui.sheet || S.ui.about || S.ui.modal || S.ui.aad ||
+   (S.ui.rd && S.ui.rd.open) || S.pub ||
+   (S.view === 'recycler') || (S.view === 'onboard') ||
+   (S.view === 'app' && S.role && S.tab && (
+     (S.role === 'kabadi' && S.tab.kabadi !== 'home') ||
+     (S.role === 'shop' && S.tab.shop !== 'home') ||
+     (S.role === 'compliance' && S.tab.compliance !== 'overview')
+   )) ||
+   (S.view === 'app' && S.role)
+ );
+}
+
+function handleBack(){
+ if(S.ui.about){ S.ui.about = false; render(); return; }
+ if(S.ui.sheet){ S.ui.sheet = false; render(); return; }
+ if(S.ui.aad){ S.ui.aad = false; render(); return; }
+ if(S.ui.manifest){ S.ui.manifest = null; render(); return; }
+ if(S.ui.modal){ S.ui.modal = null; render(); return; }
+ if(S.ui.pu){ S.ui.pu = null; render(); return; }
+ if(S.ui.log){
+   if(S.ui.log.step > 1){ S.ui.log.step--; }
+   else { S.ui.log = null; }
+   render();
+   return;
+ }
+ if(S.ui.rd && S.ui.rd.open){
+   S.ui.rd.open = null;
+   render();
+   return;
+ }
+ if(S.pub){
+   S.pub = null;
+   try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){ location.hash=''; }
+   render();
+   return;
+ }
+ if(S.view === 'onboard'){
+   if(S.ob && S.ob.step > 0){ S.ob.step--; }
+   else { S.view = 'select'; S.ob = null; }
+   render();
+   return;
+ }
+ if(S.view === 'recycler'){
+   S.view = 'select'; S.ui.rd = null;
+   render();
+   return;
+ }
+ if(S.view === 'app'){
+   const role = S.role;
+   if(role === 'kabadi' && S.tab.kabadi !== 'home'){
+     S.tab.kabadi = 'home';
+     render();
+     return;
+   }
+   if(role === 'shop' && S.tab.shop !== 'home'){
+     S.tab.shop = 'home';
+     render();
+     return;
+   }
+   if(role === 'compliance' && S.tab.compliance !== 'overview'){
+     S.tab.compliance = 'overview';
+     render();
+     return;
+   }
+   S.view = 'select';
+   S.role = null;
+   persist();
+   render();
+   return;
+ }
+}
+
+// Push state helper for browser back arrow support
+function pushNavState(viewName){
+ try{
+   if(window.history && window.history.pushState){
+     window.history.pushState({ view: viewName, ts: Date.now() }, '');
+   }
+ }catch(e){}
+}
+
 function roleMeta(){
  if(S.view==='recycler') return { name: 'Eco-Recycling Desk', tag: 'MPCB Recycler · Vasai', icon: 'truck' };
  if(S.role==='kabadi'){
@@ -41,10 +127,17 @@ function demobar(){
  const isLoggedIn = (S.view === 'app' && S.role) || S.view === 'recycler';
 
  return`<header class="app-header"><div class="gut"><div class="col wide nav-inner">
-  <button type="button" class="nav-brand" data-act="home" title="Akrit">
-    <span class="brand-icon">${ic('mark')}</span>
-    <span class="brand-text">Akrit <small>E-Waste</small></span>
-  </button>
+  <div class="row" style="gap:8px">
+    ${canGoBack() ? `
+      <button type="button" class="nav-back-btn" data-act="nav-back" title="${t('back')}">
+        ${ic('back')}<span>${t('back')}</span>
+      </button>
+    ` : ''}
+    <button type="button" class="nav-brand" data-act="home" title="Akrit">
+      <span class="brand-icon">${ic('mark')}</span>
+      <span class="brand-text">Akrit <small>E-Waste</small></span>
+    </button>
+  </div>
 
   ${isLoggedIn ? `
     <div class="user-badge">

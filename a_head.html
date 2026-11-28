@@ -377,6 +377,59 @@ table.tbl{border-collapse:collapse;width:100%;min-width:860px;font-size:.88rem}
   }
 }
 
+
+/* Universal Navigation Back Button */
+.nav-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface2);
+  border: 1.5px solid var(--line);
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex: none;
+}
+.nav-back-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary-ink);
+  transform: translateX(-2px);
+  background: var(--primary-soft);
+}
+.nav-back-btn svg { width: 16px; height: 16px; }
+
+/* Statutory CPCB Badge Styles */
+.cpcb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid rgba(13,92,99,0.2);
+}
+.cpcb-hash-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #0d1718;
+  color: #3bf59c;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  word-break: break-all;
+}
+
 /* Unified Web Header */
 .app-header {
   background: var(--surface);

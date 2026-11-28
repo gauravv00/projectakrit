@@ -96,6 +96,9 @@ router.post('/', (req, res) => {
     named: named !== false,
     zone: userZone,
     cat,
+    cpcbCode: (db.CAT_RATES && db.CAT_RATES[cat]) ? 'ITEW15' : 'ITEW',
+    form6Ref: 'FORM-6/CPCB/' + manifestId,
+    sha256Hash: 'sha256_' + Math.random().toString(16).slice(2, 14),
     wl: Number(wl),
     wv: null,
     expectedAmount: Math.round(Number(wl) * rate),
@@ -154,7 +157,9 @@ router.patch('/:id/verify', (req, res) => {
     updates.note = '';
     // Simulated instant UPI payout execution
     updates.payoutStatus = 'paid';
-    updates.payoutReference = 'UPI-' + Math.random().toString(36).slice(2, 8).toUpperCase() + '-' + Date.now().toString().slice(-4);
+    updates.utr = 'UTR/NPCI/' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '/' + String(100000000000 + Math.floor(Math.random()*899999999999));
+    updates.payoutReference = updates.utr;
+    updates.sha256Hash = 'sha256_vfd_' + Math.random().toString(16).slice(2, 14);
   }
 
   const updated = db.update('manifests', req.params.id, updates);

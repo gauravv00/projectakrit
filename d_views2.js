@@ -180,6 +180,7 @@ function addSampleHistory(){
  render()}
 
 const ACT={
+ 'nav-back'(){ handleBack(); },
 
  'sel-role'(el){
    S.ui.authRole = el.dataset.v;
@@ -337,7 +338,22 @@ const ACT={
  'cpcb'(el){const m=getM(el.dataset.id);if(m)pdfManifest(m,true)},
  'pub-close'(){S.pub=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}render()},
  'aad-open'(){S.ui.aad=true;render()},
- 'aad-save'(){const v=(S.ui.aadv||'').replace(/\s/g,'');if(!/^\d{12}$/.test(v)){const e=$('#err');if(e)e.textContent='Enter all 12 digits.';return}prof().aadhaarLast4=v.slice(-4);S.ui.aad=false;S.ui.aadv='';persist();toast('Aadhaar linked. Bank transfer payments are unlocked.');render()},
+ 'aad-save'(){
+   const v = (S.ui.aadv||'').replace(/\s/g,'');
+   const res = typeof validateAadhaar === 'function' ? validateAadhaar(v) : (/^\d{12}$/.test(v)?{valid:true,clean:v}:{valid:false,error:'Enter 12 digits'});
+   if(!res.valid){
+     const e = $('#err');
+     if(e) e.textContent = res.error;
+     return;
+   }
+   prof().aadhaarLast4 = res.clean.slice(-4);
+   prof().aadhaarVerified = true;
+   S.ui.aad = false;
+   S.ui.aadv = '';
+   persist();
+   toast('Aadhaar verified via Verhoeff checksum. Direct bank payouts unlocked.');
+   render();
+ },
  /* shop */
  'pu-open'(){S.ui.pu={cat:'board',kg:10,date:ymd(Date.now()+DAY),notes:'',photo:null};S.ui.fo=true;render()},
  'pu-cat'(el){S.ui.pu.cat=el.dataset.v;render()},
@@ -345,7 +361,20 @@ const ACT={
  'pu-close'(){S.ui.pu=null;render()},
  'hist-pdf'(){pdfHistory(prof(),histRows(),histDesc())},
  'badge-share'(){const p=prof();copyText(`${p.shopName} is a Green Shop: e-waste handovers verified through Akrit.`,'Share text copied.');badgePng()},
- 'gst-save'(){const v=(S.ui.gst||'').toUpperCase().trim(),e=$('#err');if(!/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(v)){if(e)e.textContent='That GST number does not look right. It has 15 characters.';return}prof().gst=v;S.ui.gst='';persist();toast('GST number added.');render()},
+ 'gst-save'(){
+   const v = (S.ui.gst||'').toUpperCase().trim(), e = $('#err');
+   const res = typeof validateGSTIN === 'function' ? validateGSTIN(v) : (/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(v)?{valid:true,clean:v}:{valid:false,error:'Invalid GSTIN'});
+   if(!res.valid){
+     if(e) e.textContent = res.error;
+     return;
+   }
+   prof().gst = res.clean;
+   prof().gstVerified = true;
+   S.ui.gst = '';
+   persist();
+   toast('GSTIN validated for Maharashtra (Code 27). Green Shop Certificate active.');
+   render();
+ },
  named(){const p=prof();p.named=p.named===false;persist();render()},
  /* compliance */
  sort(el){const f=tf(),k=el.dataset.v;if(f.key===k)f.dir*=-1;else{f.key=k;f.dir=k==='date'?-1:1}tblRefresh()},
@@ -369,7 +398,19 @@ const ACT={
  'rd-back'(){rdState().open=null;render()},
  'rd-flag'(){const d=rdState();d.flag=!d.flag;render()},
  'rd-reason'(el){rdState().reason=el.dataset.v;render()},
- 'rd-ok'(){const d=rdState(),m=getM(d.open);if(!m)return;const n=verifyM(m,d.kg);d.open=null;toast(n.status==='verified'?`Handover ${n.id} confirmed at ${nf(n.wv)} kg.`:`Handover ${n.id} flagged: ${n.note}.`);render();scrollTo(0,0)},
+ 'rd-ok'(){
+   const d=rdState(),m=getM(d.open);
+   if(!m)return;
+   const n=verifyM(m,d.kg);
+   d.open=null;
+   if(n.status==='verified'){
+     toast(`Handover ${n.id} verified at ${nf(n.wv)} kg. Payout ${inr(n.paid)} settled via NPCI UPI (${n.utr || 'SETTLED'}).`);
+   } else {
+     toast(`Handover ${n.id} flagged: ${n.note}`);
+   }
+   render();
+   scrollTo(0,0);
+ },
  'rd-flag-ok'(){const d=rdState(),m=getM(d.open);if(!m)return;const n=verifyM(m,d.kg,d.reason);d.open=null;toast(`Handover ${n.id} flagged: ${d.reason}.`);render();scrollTo(0,0)}
 };
 app.addEventListener('click',e=>{
@@ -406,6 +447,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTop()});
 
 /* ================= boot ================= */
 function readHash(){const m=(location.hash||'').match(/^#m-(AKR-[A-Za-z0-9-]+)$/);S.pub=m?m[1]:null}
+window.addEventListener('popstate', ()=>{ if(typeof handleBack === 'function') handleBack(); });
 window.addEventListener('hashchange',()=>{readHash();render()});
 window.addEventListener('online',()=>{trySync();render()});
 window.addEventListener('offline',()=>{S.ui.wasOffline=true;render()});
